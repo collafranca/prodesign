@@ -527,6 +527,20 @@ img {
   text-transform: none;
 }
 
+/* Fotografia dins la fitxa tècnica de la portada */
+.fitxa-foto {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--linia);
+}
+
+.fitxa-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* --------------------------------------------------------------------------
    Seccions
    -------------------------------------------------------------------------- */
@@ -552,6 +566,28 @@ img {
 .seccio-peu {
   margin-top: clamp(1.5rem, 3vw, 2.25rem);
   font-size: 0.98rem;
+}
+
+/* Fotografia ampla de secció */
+.foto-ampla {
+  margin: clamp(1.75rem, 4vw, 2.75rem) 0 0;
+}
+
+.foto-ampla img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  border: 1px solid var(--linia);
+  border-radius: var(--radi);
+  box-shadow: var(--ombra);
+  background: var(--linia);
+}
+
+.foto-ampla figcaption {
+  margin-top: 0.55rem;
+  font-size: 0.86rem;
+  color: var(--tinta-suau);
 }
 
 /* Graella de targetes */
@@ -616,6 +652,45 @@ img {
 .targeta-icona img {
   width: 24px;
   height: 24px;
+}
+
+/* Fotografia de capçalera de les targetes de servei */
+.targeta-foto {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 0.55rem;
+  border-radius: var(--radi-petit);
+  overflow: hidden;
+  background: var(--linia);
+}
+
+.targeta-foto > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.targeta-foto .targeta-icona {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  background: rgba(255, 253, 248, 0.94);
+  box-shadow: 0 1px 4px rgba(27, 26, 23, 0.28);
+}
+
+.targeta-foto .targeta-icona img {
+  width: 22px;
+  height: 22px;
+}
+
+a.targeta:hover .targeta-foto > img {
+  transform: scale(1.04);
 }
 
 a.targeta {
@@ -891,6 +966,20 @@ a.targeta .mes::after {
 
 .servei p {
   color: var(--tinta-suau);
+}
+
+.servei-foto {
+  margin: 0 0 1rem;
+}
+
+.servei-foto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--linia);
+  border-radius: var(--radi-petit);
+  background: var(--linia);
 }
 
 .servei-dades {
