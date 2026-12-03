@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de galetes · prodesign.cat</title>
+  <meta name="description" content="Aquesta web no fa servir cap galeta. Només desa la teva tria en l'emmagatzematge local del navegador: què és, per què no necessita consentiment i com canviar-la.">
+  <meta name="theme-color" content="#1b1a17">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Cpath d='M9 24V8h6.5a5.5 5.5 0 1 1 0 11H9' fill='none' stroke='%23d98a5f' stroke-width='3'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="prodesign.cat">
+  <meta property="og:locale" content="ca_ES">
+  <meta property="og:title" content="Política de galetes · prodesign.cat">
+  <meta property="og:description" content="Cap galeta pròpia ni de tercers. Només una entrada tècnica a localStorage per recordar la teva tria.">
+  <meta property="og:image" content="../assets/og.svg">
+  <meta property="og:image:alt" content="prodesign.cat, prototips d'automoció fets a Olot">
+  <link rel="stylesheet" href="../css/estil.css">
+</head>
+<body>
+  <a class="salt" href="#contingut">Salta al contingut</a>
+
+  <header class="cap">
+    <div class="mesura cap-fila">
+      <a class="marca" href="../index.html">
+        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M3 12V3h9M28 3h9v9M37 28v9h-9M12 37H3v-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
+          <rect x="14" y="14" width="12" height="12" fill="#c9673c"/>
+        </svg>
+        <span>prodesign<span class="punt">.</span>cat</span>
+      </a>
+
+      <button class="menu-boto" type="button" aria-expanded="false" aria-controls="menu" aria-label="Obre el menú">
+        <span class="menu-boto-icones" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Menú</span>
+      </button>
+
+      <nav class="menu" id="menu" aria-label="Navegació principal">
+        <ul>
+          <li><a href="../index.html">Inici</a></li>
+          <li><a href="../serveis.html">Serveis</a></li>
+          <li><a href="../qui-som.html">Qui som</a></li>
+          <li><a href="../contacte.html">Contacte</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contingut">
+
+    <div class="capcalç">
+      <div class="mesura">
+        <p class="etiqueta">Legal</p>
+        <h1>Política de galetes</h1>
+        <p class="entradeta">Aquesta web no fa servir cap galeta. Només desa una cosa al navegador: la teva tria sobre l'avís. Aquí s'explica què és, per què no necessita consentiment i com canviar-la.</p>
+      </div>
+    </div>
+
+    <section class="seccio" aria-labelledby="titol-document">
+      <div class="mesura-text legal">
+        <h2 class="sr-only" id="titol-document">Política de galetes</h2>
+
+        <p class="nota"><strong>Avís de simulació acadèmica.</strong> Aquest document descriu el comportament <strong>real</strong> del codi del lloc, verificat línia a línia. Les dades identificatives de l'empresa són fictícies (projecte acadèmic, Team B-04). En un entorn de producció caldria publicar aquest text al lloc i revisar-lo si s'hi afegeix qualsevol servei de tercers.</p>
+
+        <p class="nota"><strong>Versió 1.0 · desembre de 2026.</strong> Norma principal: article 22.2 de la Llei 34/2002 (LSSI-CE), en la interpretació de la Guia sobre l'ús de les galetes de l'AEPD.</p>
+
+        <h2 id="resum">1. Resum en cinc línies</h2>
+        <ol>
+          <li>Aquesta web <strong>no fa servir cap galeta</strong>. Ni pròpia, ni de tercers, ni de sessió, ni persistent.</li>
+          <li>Desa <strong>una sola entrada</strong> a l'emmagatzematge local del navegador: la teva tria sobre l'avís.</li>
+          <li>Aquesta entrada és <strong>tècnica i exempta de consentiment</strong> (art. 22.2 LSSI-CE), perquè només recorda una decisió teva i no t'identifica.</li>
+          <li>Tot i així, el lloc <strong>mostra un avís</strong> i ofereix <strong>acceptar o rebutjar</strong> amb el mateix efecte pràctic.</li>
+          <li>Pots <strong>canviar la tria</strong> quan vulguis des del peu de pàgina o esborrant les dades del lloc al navegador.</li>
+        </ol>
+
+        <h2 id="per-que-curta">2. Per què aquesta política és tan curta</h2>
+        <p>Perquè el lloc és tan lleuger que no hi ha res a explicar. Aquesta pàgina no és un tràmit buit: és la conseqüència directa d'una decisió de disseny presa a la necessitat <strong>N25</strong> de l'enunciat («elegant, lleugera, sense CMS, frameworks ni llibreries»).</p>
+        <p>Aquella decisió va tenir una conseqüència inesperada i molt útil: <strong>un lloc sense dependències externes no pot instal·lar galetes de tercers</strong>. No hi ha Google Fonts (que hauria carregat fitxers des de <code>fonts.gstatic.com</code>), no hi ha Google Maps incrustat, no hi ha Google Analytics, no hi ha botons socials, no hi ha CDN de JavaScript. Si no hi ha cap petició a un altre domini, no hi ha cap domini que pugui deixar una galeta.</p>
+        <p><strong>Verificació feta sobre el codi</strong> (no sobre la documentació):</p>
+        <ul>
+          <li><code>document.cookie</code> → cap resultat.</li>
+          <li><code>sessionStorage</code> i <code>indexedDB</code> → cap resultat.</li>
+          <li>Adreces externes als fitxers HTML → només l'espai de noms SVG del W3C, que no és una petició.</li>
+        </ul>
+        <p>L'única referència externa dels fitxers HTML és l'identificador d'espai de noms SVG del W3C, que <strong>no és una adreça que el navegador visiti</strong>.</p>
+
+        <h2 id="que-es">3. Què és una galeta i per què aquesta web no en fa servir</h2>
+        <p>Una <strong>galeta</strong> és un petit fitxer que un servidor envia al navegador i que el navegador torna a enviar a cada petició posterior al mateix domini. Serveix perquè el servidor «recordi» alguna cosa entre pàgines: una sessió, un carret de compra, una preferència d'idioma.</p>
+        <p><strong>Aquesta web no en crea cap, perquè no té servidor.</strong> És un conjunt de fitxers estàtics allotjats a GitHub Pages: no hi ha cap aplicació que generi respostes dinàmiques, ni cap capçalera <code>Set-Cookie</code>. El JavaScript que s'executa al navegador mai no crida <code>document.cookie</code>.</p>
+        <p><strong>L'emmagatzematge local (<code>localStorage</code>) no és una galeta.</strong> És una API del navegador que desa parells clau-valor al disc de la persona usuària. Té tres diferències que importen jurídicament:</p>
+        <div class="taula-embolcall">
+          <table>
+            <caption>Galeta versus <code>localStorage</code></caption>
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                <th scope="col">Galeta</th>
+                <th scope="col"><code>localStorage</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Viatja al servidor</th>
+                <td><strong>Sí</strong>, a cada petició</td>
+                <td><strong>No</strong>, mai no surt del navegador</td>
+              </tr>
+              <tr>
+                <th scope="row">Caducitat automàtica</th>
+                <td>Sí (<code>Expires</code> / <code>Max-Age</code>)</td>
+                <td><strong>No</strong>: persisteix fins que s'esborra</td>
+              </tr>
+              <tr>
+                <th scope="row">Abast</th>
+                <td>El domini (i el camí)</td>
+                <td>L'origen (domini + protocol + port)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Tanmateix, <strong>la llei els tracta de manera equivalent</strong>. L'article 22.2 de la LSSI-CE no parla de «galetes» sinó d'«emmagatzemar dades o recuperar informació en equips terminals», i la Guia de l'AEPD inclou expressament <code>localStorage</code>, <code>sessionStorage</code>, <code>IndexedDB</code>, les empremtes digitals de dispositiu (<em>fingerprinting</em>) i els píxels de seguiment. Per això aquesta pàgina es diu «política de galetes» i explica <code>localStorage</code>: és el que la norma vol regular.</p>
+
+        <h2 id="inventari">4. Inventari real: què desa aquesta web</h2>
+
+        <h3 id="galetes">4.1 Galetes</h3>
+        <p><strong>Cap.</strong> Zero galetes pròpies. Zero galetes de tercers. Zero galetes de sessió. Zero galetes persistents.</p>
+        <div class="taula-embolcall">
+          <table>
+            <caption>Galetes del lloc</caption>
+            <thead>
+              <tr>
+                <th scope="col">Nom</th>
+                <th scope="col">Tipus</th>
+                <th scope="col">Titular</th>
+                <th scope="col">Finalitat</th>
+                <th scope="col">Durada</th>
+                <th scope="col">Consentiment</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="emmagatzematge">4.2 Emmagatzematge local</h3>
+        <div class="taula-embolcall">
+          <table>
+            <caption>Entrada desada al navegador</caption>
+            <thead>
+              <tr>
+                <th scope="col">Clau</th>
+                <th scope="col">Tecnologia</th>
+                <th scope="col">Titular</th>
+                <th scope="col">Finalitat</th>
+                <th scope="col">Durada</th>
+                <th scope="col">Classificació</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>prodesign.galetes.v1</code></th>
+                <td><code>localStorage</code></td>
+                <td>Pròpia</td>
+                <td>Recordar si has acceptat o rebutjat l'avís de galetes, per no tornar-te'l a mostrar</td>
+                <td><strong>Indefinida</strong>: fins que l'esborris o canviïs la tria. No té data de caducitat</td>
+                <td><strong>Tècnica / exempta</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Valors possibles:</strong> exactament dos, <code>"acceptades"</code> o <code>"rebutjades"</code>. Qualsevol altre valor es tracta com si no hi hagués tria i es torna a mostrar l'avís.</p>
+        <p><strong>Mida:</strong> menys de 30 bytes. <strong>Contingut:</strong> una paraula. <strong>No conté:</strong> identificadors, adreces IP, noms, marques de temps ni cap dada que permeti distingir una persona d'una altra.</p>
+
+        <h3 id="que-no-desa">4.3 Què <strong>no</strong> desa</h3>
+        <div class="taula-embolcall">
+          <table>
+            <caption>Tecnologies absents</caption>
+            <thead>
+              <tr>
+                <th scope="col">Element</th>
+                <th scope="col">Es desa?</th>
+                <th scope="col">Detall</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Analítica (Google Analytics, Matomo, Plausible…)</th>
+                <td>No</td>
+                <td>Cap script extern carregat</td>
+              </tr>
+              <tr>
+                <th scope="row">Publicitat o remarketing</th>
+                <td>No</td>
+                <td>Cap píxel, cap xarxa publicitària</td>
+              </tr>
+              <tr>
+                <th scope="row">Mapes incrustats</th>
+                <td>No</td>
+                <td>La ubicació es mostra amb text i imatges pròpies</td>
+              </tr>
+              <tr>
+                <th scope="row">Tipografies externes</th>
+                <td>No</td>
+                <td>El CSS fa servir piles de fonts del sistema</td>
+              </tr>
+              <tr>
+                <th scope="row">Preferències d'idioma o de tema</th>
+                <td>No</td>
+                <td>El lloc és només en català i no té selector de tema</td>
+              </tr>
+              <tr>
+                <th scope="row">Dades del formulari</th>
+                <td>No</td>
+                <td>El formulari obre el client de correu; no desa res al navegador</td>
+              </tr>
+              <tr>
+                <th scope="row">Identificadors de sessió</th>
+                <td>No</td>
+                <td>No hi ha sessió ni autenticació</td>
+              </tr>
+              <tr>
+                <th scope="row">Empremta digital del dispositiu</th>
+                <td>No</td>
+                <td>No es llegeix la resolució, la GPU ni el canvas per identificar ningú</td>
+              </tr>
+              <tr>
+                <th scope="row">Memòria cau del servei (<em>service worker</em>)</th>
+                <td>No</td>
+                <td>No n'hi ha cap</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="consentiment">5. Per què aquest emmagatzematge no necessita consentiment</h2>
+        <p>L'article 22.2 de la LSSI-CE obliga a informar i, quan escau, a obtenir consentiment <strong>excepte</strong> quan l'emmagatzematge sigui estrictament necessari per prestar un servei de la societat de la informació sol·licitat per la persona destinatària. La Guia de l'AEPD concreta quins supòsits queden fora del consentiment, i un d'ells és <strong>recordar la decisió de la persona sobre l'acceptació o el rebuig de les galetes</strong>.</p>
+        <p>Aquesta entrada compleix les tres condicions:</p>
+        <div class="taula-embolcall">
+          <table>
+            <caption>Condicions de l'exempció</caption>
+            <thead>
+              <tr>
+                <th scope="col">Condició</th>
+                <th scope="col">Compliment</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Finalitat única</th>
+                <td>Només recorda la tria. No serveix per a res més i no s'usa per segmentar ni mesurar</td>
+              </tr>
+              <tr>
+                <th scope="row">No identificació</th>
+                <td>El valor és una paraula. Dues persones amb la mateixa tria tenen exactament el mateix contingut desat</td>
+              </tr>
+              <tr>
+                <th scope="row">No transmissió</th>
+                <td>No surt mai del navegador. No hi ha servidor que la rebi</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Per tant: <strong>és tècnica i exempta</strong>. No cal consentiment per desar-la, i rebutjar-la no impedeix res perquè no hi ha res a impedir.</p>
+
+        <h3 id="per-que-avis">5.1 Llavors, per què hi ha un avís de galetes?</h3>
+        <p>Per tres motius, i cap d'ells és «perquè la llei ens obligui a aquesta entrada concreta»:</p>
+        <ol>
+          <li><strong>Perquè l'enunciat ho demana explícitament.</strong> La necessitat <strong>N26</strong> diu literalment: «la web ha de mostrar una barra a la part inferior de la pantalla amb un breu avís sobre l'ús de galetes i un botó Acceptar». És un requisit del projecte, no una obligació legal derivada d'aquest tractament.</li>
+          <li><strong>Perquè informar és sempre millor que no informar.</strong> L'article 22.2 imposa el <strong>deure d'informació</strong> encara que no calgui consentiment. L'avís és la manera més directa de complir-lo.</li>
+          <li><strong>Perquè és la porta d'entrada a aquesta política.</strong> L'avís enllaça a la secció <a href="../contacte.html#galetes-i-dades">«Galetes i dades»</a> de la pàgina de contacte i, en aquestes pàgines legals, a aquesta mateixa política.</li>
+        </ol>
+        <p class="nota"><strong>Honestedat intel·lectual.</strong> Un avís que demana consentiment per a una cosa que no en necessita és, tècnicament, un <strong>consentiment superflu</strong>. No és il·legal, però no s'ha de vendre com a obligació legal: és una decisió de transparència i un requisit de l'enunciat.</p>
+
+        <h3 id="botons-simetrics">5.2 Un detall que juga a favor: els botons són simètrics</h3>
+        <p>A la majoria de webs, «Acceptar» és un botó gran i «Rebutjar» és un enllaç petit i gris. Aquest patró es coneix com a <em>dark pattern</em> i l'AEPD el considera contrari al consentiment lliure.</p>
+        <p>En aquest lloc:</p>
+        <ul>
+          <li>«Acceptar» i «Rebutjar» són <strong>dos botons del mateix cos</strong> (classes <code>boto</code> i <code>boto boto--fantasma</code>).</li>
+          <li><strong>Rebutjar té exactament el mateix efecte</strong> que acceptar: tanca l'avís i desa la tria.</li>
+          <li><strong>No hi ha cap botó de tancar (×) que impliqui acceptació.</strong> Si la persona no tria, l'avís continua visible.</li>
+          <li>La decisió s'anuncia amb <code>role="status"</code> i <code>aria-live="polite"</code> per a lectors de pantalla.</li>
+        </ul>
+        <p>Aquesta simetria és el que fa que l'avís, tot i ser innecessari, <strong>no sigui enganyós</strong>.</p>
+
+        <h2 id="revocar">6. Com revocar o canviar la tria</h2>
+
+        <h3 id="des-del-lloc">6.1 Des del lloc</h3>
+        <p>Al peu de cada pàgina hi ha el botó <strong>«Canviar la meva tria de galetes»</strong>. En prémer'l:</p>
+        <ol>
+          <li>L'avís torna a aparèixer a la part inferior.</li>
+          <li>El focus del teclat es posa al botó «Acceptar».</li>
+          <li>En triar, el valor desat <strong>es sobreescriu</strong> i l'avís es tanca.</li>
+        </ol>
+        <p class="nota"><strong>Detall tècnic honest.</strong> El botó <strong>no esborra</strong> la clau: torna a mostrar l'avís. Si després de prémer'l no tries res i recarregues la pàgina, el valor anterior continua desat i l'avís no es torna a mostrar. És un comportament correcte (no et canvia la tria sense dir-t'ho), però convé saber-ho per no prometre una cosa que el codi no fa.</p>
+
+        <h3 id="des-del-navegador">6.2 Des del navegador</h3>
+        <p>Esborrar les dades del lloc elimina la clau i, en la propera visita, l'avís torna a aparèixer:</p>
+        <div class="taula-embolcall">
+          <table>
+            <caption>Com esborrar les dades del lloc</caption>
+            <thead>
+              <tr>
+                <th scope="col">Navegador</th>
+                <th scope="col">Camí</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Chrome / Edge</th>
+                <td>Configuració → Privadesa i seguretat → Dades dels llocs web → Cerca el lloc → Suprimeix</td>
+              </tr>
+              <tr>
+                <th scope="row">Firefox</th>
+                <td>Configuració → Privadesa i seguretat → Galetes i dades del lloc → Gestiona les dades → Elimina</td>
+              </tr>
+              <tr>
+                <th scope="row">Safari</th>
+                <td>Configuració → Privadesa → Gestiona les dades dels llocs web → Elimina</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>També es pot fer des de les eines de desenvolupament: <em>Application</em> (Chrome/Edge) o <em>Storage</em> (Firefox) → <em>Local Storage</em> → suprimir la clau.</p>
+
+        <h3 id="navegacio-privada">6.3 Un cas particular: la navegació privada</h3>
+        <p>Si el navegador bloqueja l'emmagatzematge (mode privat, galetes de tercers bloquejades, emmagatzematge ple), el codi <strong>no falla</strong>: les funcions de lectura i d'escriptura capturen l'excepció i retornen un valor buit o fals. Conseqüència pràctica: <strong>l'avís apareix a cada pàgina</strong> i no es desa res.</p>
+        <p>Això és correcte des del punt de vista legal —no es desa res, per tant no hi ha res a consentir— i és un bon exemple que el codi està escrit amb el cas límit previst.</p>
+
+        <h3 id="origen">6.4 Un detall d'arquitectura: l'origen</h3>
+        <p><code>localStorage</code> s'organitza per <strong>origen</strong>, no per projecte. Això vol dir que:</p>
+        <ul>
+          <li>Qualsevol altre projecte de GitHub Pages del mateix compte <strong>comparteix</strong> el mateix espai d'emmagatzematge. Per això la clau porta el prefix <code>prodesign.</code>: evita col·lisions amb altres projectes.</li>
+          <li>Si el lloc es trasllada al domini propi <code>www.prodesign.cat</code>, l'origen canvia i <strong>la tria desada no es traslladarà</strong>. L'avís tornarà a aparèixer una vegada. No és un error: és com funciona el navegador.</li>
+        </ul>
+
+        <h2 id="tercers">7. Tercers que podrien veure la teva connexió</h2>
+        <p>Encara que el lloc no instal·li galetes, la teva connexió passa per infraestructura de tercers:</p>
+        <div class="taula-embolcall">
+          <table>
+            <caption>Tercers i visibilitat</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tercer</th>
+                <th scope="col">Què pot veure</th>
+                <th scope="col">Galetes?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">GitHub Pages (allotjament i CDN)</th>
+                <td>L'adreça IP i el <em>user-agent</em> de cada petició, com qualsevol servidor web, per seguretat i funcionament</td>
+                <td><strong>No instal·la cap galeta pel contingut del lloc</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">El teu proveïdor d'Internet</th>
+                <td>El trànsit (xifrat per HTTPS)</td>
+                <td>No escau</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>No hi ha cap altre tercer.</strong> No hi ha xarxa publicitària, ni analítica, ni xarxes socials, ni serveis de mapes. La llista de tercers d'aquest lloc té <strong>una sola entrada</strong>, i això és una conseqüència directa de la decisió de no carregar res extern.</p>
+
+        <h2 id="base-legal">8. Base legal i normativa aplicable</h2>
+        <div class="taula-embolcall">
+          <table>
+            <caption>Normativa</caption>
+            <thead>
+              <tr>
+                <th scope="col">Norma</th>
+                <th scope="col">Article</th>
+                <th scope="col">Què hi diu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">LSSI-CE (Llei 34/2002)</th>
+                <td>22.2</td>
+                <td>Obligació d'informar i, si escau, consentir l'emmagatzematge o recuperació de dades en equips terminals; excepció per a allò estrictament necessari</td>
+              </tr>
+              <tr>
+                <th scope="row">RGPD (UE 2016/679)</th>
+                <td>6.1.a i 7</td>
+                <td>Si hi hagués consentiment, hauria de ser lliure, específic, informat i inequívoc</td>
+              </tr>
+              <tr>
+                <th scope="row">RGPD</th>
+                <td>5.1.c</td>
+                <td>Minimització: només les dades necessàries</td>
+              </tr>
+              <tr>
+                <th scope="row">LOPDGDD (LO 3/2018)</th>
+                <td>Títol III</td>
+                <td>Drets de les persones, aplicables també a l'emmagatzematge local</td>
+              </tr>
+              <tr>
+                <th scope="row">Guia de l'AEPD sobre l'ús de galetes</th>
+                <td>—</td>
+                <td>Interpretació de l'article 22.2; inclou <code>localStorage</code> i tecnologies similars; exempcions</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="si-canvia">9. Què passaria si s'afegís analítica o un mapa</h2>
+        <p>Per coherència amb la resta de l'annex, val la pena dir què <strong>canviaria</strong> si el lloc deixés de ser estàtic:</p>
+        <div class="taula-embolcall">
+          <table>
+            <caption>Escenaris futurs</caption>
+            <thead>
+              <tr>
+                <th scope="col">Si s'afegís…</th>
+                <th scope="col">Què caldria</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Google Analytics o similar</th>
+                <td>Consentiment <strong>previ</strong> (cap galeta abans del «sí»), banner amb opció de rebutjar, política amb durada i transferència internacional</td>
+              </tr>
+              <tr>
+                <th scope="row">Google Maps incrustat</th>
+                <td>Consentiment previ (carrega scripts de Google i pot instal·lar galetes de tercers)</td>
+              </tr>
+              <tr>
+                <th scope="row">Formulari amb backend</th>
+                <td>No és una qüestió de galetes: és un nou tractament, amb base jurídica, informació de l'article 13 i mesures de seguretat</td>
+              </tr>
+              <tr>
+                <th scope="row">Xarxes socials o píxels</th>
+                <td>Consentiment previ i revisió de la política de privacitat</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Res d'això no està implementat.</strong> S'esmenta perquè la política de galetes no és un document mort: ha de créixer quan creixi el lloc.</p>
+
+        <h2 id="durada">10. Durada i revisió d'aquesta política</h2>
+        <ul>
+          <li>L'entrada <code>prodesign.galetes.v1</code> <strong>no caduca</strong>. Es revisa la conveniència de mantenir aquest criteri un cop l'any.</li>
+          <li>Aquesta política es revisa sempre que canviï el codi del lloc, quan canviï la normativa o, com a mínim, <strong>un cop l'any</strong>.</li>
+          <li>La data de la darrera revisió és la de la taula següent.</li>
+        </ul>
+        <div class="taula-embolcall">
+          <table>
+            <caption>Historial de versions</caption>
+            <thead>
+              <tr>
+                <th scope="col">Versió</th>
+                <th scope="col">Data</th>
+                <th scope="col">Canvi</th>
+                <th scope="col">Codi de referència</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1.0</th>
+                <td>desembre de 2026</td>
+                <td>versió inicial, redactada a partir del codi real</td>
+                <td><code>main.js</code> amb <code>CLAU_GALETES = "prodesign.galetes.v1"</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="defensa">11. Nota per a la memòria i la defensa</h2>
+        <p>Aquest és el document que més vegades es copia malament a Internet, perquè la majoria de plantilles suposen que tota web té galetes. Aquí la conclusió és la inversa i és <strong>més forta</strong>:</p>
+        <blockquote>
+          <p>«No tenim galetes perquè hem eliminat totes les dependències externes. L'únic que desem és la teva pròpia decisió, en <code>localStorage</code>, i això la llei ho exceptua de consentiment. Mantenim l'avís per transparència i perquè l'enunciat el demana, amb acceptar i rebutjar al mateix nivell. I si demà afegim analítica, aquesta pàgina haurà de canviar: ho diem nosaltres abans que ho pregunti ningú.»</p>
+        </blockquote>
+        <p>Aquesta última frase és la que converteix una feblesa aparent («per què teniu política de galetes si no en feu servir?») en una demostració de criteri.</p>
+
+        <div class="legal-tancament">
+          <div class="botons">
+            <a class="boto" href="../index.html">Tornar a l'inici</a>
+            <a class="boto boto--fantasma" href="../contacte.html">Escriure a la delegació</a>
+          </div>
+
+          <nav class="legal-enllacos" aria-label="Altres documents legals">
+            <p class="etiqueta">Continua llegint</p>
+            <ul>
+              <li><a href="avis-legal.html">Avís legal</a></li>
+              <li><a href="privacitat.html">Política de privacitat</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="peu">
+    <div class="mesura">
+      <div class="peu-graella">
+        <div>
+          <a class="peu-marca" href="../index.html">
+            <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <path d="M3 12V3h9M28 3h9v9M37 28v9h-9M12 37H3v-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
+              <rect x="14" y="14" width="12" height="12" fill="#9a3b1b"/>
+            </svg>
+            prodesign.cat
+          </a>
+          <p>Disseny i fabricació de prototips per al sector de l'automoció. Delegació de la Garrotxa.</p>
+          <address>
+            Polígon Les Tries, nau 8<br>
+            17800 Olot (Girona)
+          </address>
+        </div>
+
+        <div>
+          <h2>Navegació</h2>
+          <ul>
+            <li><a href="../index.html">Inici</a></li>
+            <li><a href="../serveis.html">Serveis</a></li>
+            <li><a href="../qui-som.html">Qui som</a></li>
+            <li><a href="../contacte.html">Contacte</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Contacte</h2>
+          <ul>
+            <li><a href="mailto:garrotxa@prodesign.cat">garrotxa@prodesign.cat</a></li>
+            <li><a href="tel:+34972264180">972 26 41 80</a></li>
+            <li><a href="../contacte.html#galetes-i-dades">Galetes i dades</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="peu-legal">
+        <a href="avis-legal.html">Avís legal</a>
+        <span aria-hidden="true">·</span>
+        <a href="privacitat.html">Privacitat</a>
+        <span aria-hidden="true">·</span>
+        <a href="cookies.html" aria-current="page">Cookies</a>
+      </p>
+
+      <div class="peu-baix">
+        <p>© <span id="any">2026</span> prodesign.cat · NIF B-17000000 · Tots els drets reservats.</p>
+        <p><button type="button" data-galetes="configurar">Canviar la meva tria de galetes</button></p>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="galetes" id="avis-galetes" aria-label="Avís de galetes" hidden>
+    <div class="mesura galetes-fila">
+      <p><strong>Galetes.</strong> Només fem servir l'emmagatzematge local per recordar la teva tria. Sense analítica, publicitat ni serveis de tercers. <a href="cookies.html">Més informació</a>.</p>
+      <div class="galetes-accions">
+        <button class="boto" type="button" data-galetes="acceptar">Acceptar</button>
+        <button class="boto boto--fantasma" type="button" data-galetes="rebutjar">Rebutjar</button>
+      </div>
+    </div>
+  </aside>
+  <p class="sr-only" role="status" aria-live="polite" id="estat-galetes"></p>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

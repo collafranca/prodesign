@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacte · prodesign.cat Garrotxa</title>
+  <meta name="description" content="Adreça, telèfon i correu de la delegació de prodesign.cat a Olot. Formulari que obre el teu client de correu, sense servidors ni serveis externs.">
+  <meta name="theme-color" content="#1b1a17">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Cpath d='M9 24V8h6.5a5.5 5.5 0 1 1 0 11H9' fill='none' stroke='%23d98a5f' stroke-width='3'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="prodesign.cat">
+  <meta property="og:locale" content="ca_ES">
+  <meta property="og:title" content="Contacte · prodesign.cat Garrotxa">
+  <meta property="og:description" content="Polígon Les Tries, nau 8, 17800 Olot. Telèfon 972 26 41 80 i correu garrotxa@prodesign.cat.">
+  <meta property="og:image" content="assets/og.svg">
+  <meta property="og:image:alt" content="prodesign.cat, prototips d'automoció fets a Olot">
+  <link rel="stylesheet" href="css/estil.css">
+</head>
+<body>
+  <a class="salt" href="#contingut">Salta al contingut</a>
+
+  <header class="cap">
+    <div class="mesura cap-fila">
+      <a class="marca" href="index.html">
+        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M3 12V3h9M28 3h9v9M37 28v9h-9M12 37H3v-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
+          <rect x="14" y="14" width="12" height="12" fill="#c9673c"/>
+        </svg>
+        <span>prodesign<span class="punt">.</span>cat</span>
+      </a>
+
+      <button class="menu-boto" type="button" aria-expanded="false" aria-controls="menu" aria-label="Obre el menú">
+        <span class="menu-boto-icones" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Menú</span>
+      </button>
+
+      <nav class="menu" id="menu" aria-label="Navegació principal">
+        <ul>
+          <li><a href="index.html">Inici</a></li>
+          <li><a href="serveis.html">Serveis</a></li>
+          <li><a href="qui-som.html">Qui som</a></li>
+          <li><a href="contacte.html" aria-current="page">Contacte</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contingut">
+
+    <div class="capcalç">
+      <div class="mesura">
+        <p class="etiqueta">Contacte</p>
+        <h1>Parla amb la delegació d'Olot.</h1>
+        <p class="entradeta">Per a encàrrecs, visites al taller o dubtes tècnics. Si ja tens plànols, envia'ls amb el primer missatge: estalviem una setmana de preguntes.</p>
+      </div>
+    </div>
+
+    <section class="seccio" aria-labelledby="titol-dades">
+      <div class="mesura">
+        <div class="contacte-graella">
+          <div>
+            <h2 class="sr-only" id="titol-dades">Dades de contacte</h2>
+            <dl class="dades-contacte">
+              <div>
+                <dt>Adreça</dt>
+                <dd>
+                  <address>
+                    prodesign.cat · Delegació Garrotxa<br>
+                    Polígon Les Tries, nau 8<br>
+                    17800 Olot (Girona)
+                  </address>
+                </dd>
+              </div>
+              <div>
+                <dt>Telèfon</dt>
+                <dd><a href="tel:+34972264180">972 26 41 80</a></dd>
+              </div>
+              <div>
+                <dt>Correu</dt>
+                <dd><a href="mailto:garrotxa@prodesign.cat">garrotxa@prodesign.cat</a></dd>
+              </div>
+              <div>
+                <dt>Horari d'atenció</dt>
+                <dd>Dilluns a dijous, de 8 a 13 h i de 15 a 18 h<br>Divendres, de 8 a 14 h</dd>
+              </div>
+              <div>
+                <dt>Visites al taller</dt>
+                <dd>Dimarts i dijous al matí, amb cita prèvia.</dd>
+              </div>
+            </dl>
+
+            <p class="nota"><strong>Si véns amb vehicle gran o amb una peça per ensenyar</strong>, avisa abans: el moll de càrrega és al fons de la nau i el carrer és estret.</p>
+          </div>
+
+          <form class="formulari" id="formulari-contacte" action="mailto:garrotxa@prodesign.cat" method="post" enctype="text/plain" data-correu="garrotxa@prodesign.cat" novalidate>
+            <h2>Escriu-nos</h2>
+            <p>El formulari no envia res a cap servidor: valida les dades al navegador i <strong>obre el teu client de correu</strong> amb el missatge ja escrit. Si no s'obre, copia l'adreça i envia'l des del teu compte.</p>
+
+            <div class="camps">
+              <div class="camp">
+                <label for="nom">Nom <span class="obligatori" aria-hidden="true">*</span></label>
+                <input id="nom" name="nom" type="text" autocomplete="name" maxlength="80" required aria-describedby="nom-error">
+                <p class="error" id="nom-error"></p>
+              </div>
+
+              <div class="camp">
+                <label for="correu">Correu <span class="obligatori" aria-hidden="true">*</span></label>
+                <input id="correu" name="correu" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="correu-error">
+                <p class="error" id="correu-error"></p>
+              </div>
+
+              <div class="camp camp--ample">
+                <label for="assumpte">Assumpte <span class="obligatori" aria-hidden="true">*</span></label>
+                <input id="assumpte" name="assumpte" type="text" maxlength="120" required aria-describedby="assumpte-error">
+                <p class="error" id="assumpte-error"></p>
+              </div>
+
+              <div class="camp camp--ample">
+                <label for="missatge">Missatge <span class="obligatori" aria-hidden="true">*</span></label>
+                <textarea id="missatge" name="missatge" rows="7" maxlength="2000" required aria-describedby="missatge-error missatge-ajuda"></textarea>
+                <p class="ajuda" id="missatge-ajuda">Explica què necessites, per a quan i amb quin material. Si tens plànols, digues-ho i te'ls demanem.</p>
+                <p class="error" id="missatge-error"></p>
+              </div>
+            </div>
+
+            <p class="ajuda">* Camps obligatoris. Les dades només s'utilitzen per respondre la consulta.</p>
+
+            <div class="formulari-accions">
+              <button class="boto" type="submit">Obrir el correu amb el missatge</button>
+            </div>
+
+            <p class="avis-formulari" id="avis-formulari" role="status" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccio seccio--linia" id="com-arribar" aria-labelledby="titol-arribar">
+      <div class="mesura">
+        <div class="seccio-cap">
+          <p class="etiqueta">Com arribar-hi</p>
+          <h2 id="titol-arribar">A cinc minuts del centre d'Olot</h2>
+        </div>
+
+        <div class="graella">
+          <div class="targeta">
+            <p class="codi">AMB COTXE</p>
+            <h3>Per l'A-26 o la C-26</h3>
+            <p>Sortida Olot nord, direcció polígon Les Tries. La nau 8 és al fons del carrer, a mà dreta. Hi ha aparcament lliure davant de la porta.</p>
+          </div>
+          <div class="targeta">
+            <p class="codi">AMB AUTOBÚS</p>
+            <h3>Fins a l'estació d'Olot</h3>
+            <p>Línies regulars des de Girona i Barcelona. Des de l'estació, deu minuts a peu o un taxi. Si véns de fora, avisa'ns i et diem quin bus va millor.</p>
+          </div>
+          <div class="targeta">
+            <p class="codi">ACCESSIBILITAT</p>
+            <h3>Entrada sense esglaons</h3>
+            <p>L'entrada i el lavabo són accessibles. El moll de càrrega no ho és; si necessites atenció a peu de carrer, ho muntem sense problema.</p>
+          </div>
+        </div>
+
+        <p class="nota">Atenem també la Vall d'en Bas, la resta de la Garrotxa, l'Osona i el Gironès. Per a encàrrecs fora d'aquestes comarques, parla amb nosaltres abans: valorem el desplaçament.</p>
+      </div>
+    </section>
+
+    <section class="seccio seccio--linia" id="galetes-i-dades" aria-labelledby="titol-galetes">
+      <div class="mesura">
+        <div class="seccio-cap">
+          <p class="etiqueta">Legal</p>
+          <h2 id="titol-galetes">Galetes i protecció de dades</h2>
+        </div>
+
+        <div class="graella graella--dues">
+          <div>
+            <h3>Què desa aquesta web</h3>
+            <p>Aquesta web no fa servir cap servei extern: ni analítica, ni publicitat, ni mapes incrustats, ni formularis remots. No hi ha cap galeta de tercers.</p>
+            <p>Quan acceptes o rebutges l'avís, desam la teva tria a l'emmagatzematge local del navegador (<code>localStorage</code>), amb la clau <code>prodesign.galetes.v1</code>. No és una galeta de seguiment, no s'envia enlloc i no permet identificar-te. Si la rebutges, la web funciona exactament igual.</p>
+            <p>Per esborrar-la: configuració del navegador → dades dels llocs web → aquest domini → esborra. També pots tornar a triar quan vulguis amb el botó «Canviar la meva tria de galetes» del peu.</p>
+          </div>
+
+          <div>
+            <h3>Què fem amb el teu missatge</h3>
+            <p>El formulari no envia res a aquest servidor: obre el teu programa de correu. Les dades viatgen des del teu compte de correu, no des d'aquesta pàgina.</p>
+            <ul class="llista">
+              <li><strong>Responsable:</strong> prodesign.cat, NIF B-17000000, Polígon Les Tries, nau 8, 17800 Olot.</li>
+              <li><strong>Finalitat:</strong> respondre la consulta i preparar un pressupost.</li>
+              <li><strong>Base jurídica:</strong> el teu consentiment en enviar el missatge.</li>
+              <li><strong>Cessió:</strong> no cedim les dades a tercers.</li>
+              <li><strong>Drets:</strong> accés, rectificació, supressió i oposició escrivint a <a href="mailto:garrotxa@prodesign.cat">garrotxa@prodesign.cat</a>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="peu">
+    <div class="mesura">
+      <div class="peu-graella">
+        <div>
+          <a class="peu-marca" href="index.html">
+            <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <path d="M3 12V3h9M28 3h9v9M37 28v9h-9M12 37H3v-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
+              <rect x="14" y="14" width="12" height="12" fill="#9a3b1b"/>
+            </svg>
+            prodesign.cat
+          </a>
+          <p>Disseny i fabricació de prototips per al sector de l'automoció. Delegació de la Garrotxa.</p>
+          <address>
+            Polígon Les Tries, nau 8<br>
+            17800 Olot (Girona)
+          </address>
+        </div>
+
+        <div>
+          <h2>Navegació</h2>
+          <ul>
+            <li><a href="index.html">Inici</a></li>
+            <li><a href="serveis.html">Serveis</a></li>
+            <li><a href="qui-som.html">Qui som</a></li>
+            <li><a href="contacte.html">Contacte</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Contacte</h2>
+          <ul>
+            <li><a href="mailto:garrotxa@prodesign.cat">garrotxa@prodesign.cat</a></li>
+            <li><a href="tel:+34972264180">972 26 41 80</a></li>
+            <li><a href="contacte.html#galetes-i-dades">Galetes i dades</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="peu-legal">
+        <a href="legal/avis-legal.html">Avís legal</a>
+        <span aria-hidden="true">·</span>
+        <a href="legal/privacitat.html">Privacitat</a>
+        <span aria-hidden="true">·</span>
+        <a href="legal/cookies.html">Cookies</a>
+      </p>
+
+      <div class="peu-baix">
+        <p>© <span id="any">2026</span> prodesign.cat · NIF B-17000000 · Tots els drets reservats.</p>
+        <p><button type="button" data-galetes="configurar">Canviar la meva tria de galetes</button></p>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="galetes" id="avis-galetes" aria-label="Avís de galetes" hidden>
+    <div class="mesura galetes-fila">
+      <p><strong>Galetes.</strong> Només fem servir l'emmagatzematge local per recordar la teva tria. Sense analítica, publicitat ni serveis de tercers. <a href="contacte.html#galetes-i-dades">Més informació</a>.</p>
+      <div class="galetes-accions">
+        <button class="boto" type="button" data-galetes="acceptar">Acceptar</button>
+        <button class="boto boto--fantasma" type="button" data-galetes="rebutjar">Rebutjar</button>
+      </div>
+    </div>
+  </aside>
+  <p class="sr-only" role="status" aria-live="polite" id="estat-galetes"></p>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
