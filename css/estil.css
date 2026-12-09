@@ -1,24 +1,44 @@
 /* ==========================================================================
-   prodesign.cat — versió Seymourpowell
-   Tokens extrets de seymourpowell.com (mesurats al navegador):
-   - Tipus de lletra: Neuehaas (grotesc tipus Helvetica) → pila de sistema
-   - Display: 87,8 px / 700 a 1808 px de viewport (~4,9vw), interletratge ajustat
-   - Seccions negres: h2 62,4 px / 500; h3 42,1 px / 500
-   - Cos: 15,6 px / 20 px, color #333; títols #191b1d
-   - Ritmme: blanc ↔ negre (#0d0d0d) alternant, cella (eyebrow) 15,6 px
+   prodesign.cat — Delegació Garrotxa
+   Full d'estils únic per a tot el lloc. Cap dependència externa, cap font
+   remota, cap full importat.
+
+   Paleta: blanc, negre i terracota. Tipografia grotesca del sistema.
+   El mateix full serveix la portada (hero, manifest, passadora) i les
+   pàgines interiors (serveis, qui som, contacte, legal i 404).
    ========================================================================== */
 
 :root {
+  /* Colors de base */
   --blanc: #ffffff;
   --negre: #0d0d0d;
   --tinta: #191b1d;
+  --tinta-suau: #4b463d;
   --cos: #333333;
   --gris: #6e6e6e;
+  --paper: #ffffff;
+
+  /* Accent */
+  --terrosa: #c9673c;
+  --accent: #c9673c;
+  --accent-fosc: #a84f2b;
+  --accent-clar: #f6e3d8;
+
+  /* Línies */
+  --linia: #e5e1db;
+  --linia-forta: #c9c2b8;
   --linia-clara: rgba(25, 27, 29, 0.14);
   --linia-fosca: rgba(255, 255, 255, 0.25);
-  --terrosa: #c9673c;
 
+  /* Forma */
+  --radi: 2px;
+  --radi-petit: 2px;
+  --ombra: 0 1px 2px rgba(25, 27, 29, 0.04), 0 14px 30px -26px rgba(25, 27, 29, 0.45);
+  --ombra-alta: 0 2px 4px rgba(25, 27, 29, 0.05), 0 22px 44px -28px rgba(25, 27, 29, 0.5);
+
+  /* Tipografia */
   --font-pila: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sans: var(--font-pila);
 
   --display-mida: clamp(2.5rem, 4.9vw, 5.5rem);
   --seccio-mida: clamp(1.8rem, 3.4vw, 3.9rem);
@@ -26,185 +46,449 @@
   --cos-mida: 0.975rem;
   --entradeta-mida: clamp(1.1rem, 1.15vw, 1.275rem);
 
+  /* Mesures */
+  --mesura: 78rem;
+  --max-amplada: 78rem;
+  --mesura-text: 40rem;
   --marge: clamp(1.25rem, 3vw, 3rem);
-  --max-amplada: 96rem;
+  --seccio: clamp(3.25rem, 7vw, 5.75rem);
+  --cap-alcada: 4.25rem;
 
   --curs: all 0.35s ease;
+
+  color-scheme: light;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 html {
   background: var(--blanc);
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--cap-alcada) + 1rem);
+  -webkit-text-size-adjust: 100%;
 }
 
-/* Zero scroll horitzontal: cap element pot superar l'amplada del viewport. */
-html, body {
+html,
+body {
   overflow-x: hidden;
   max-width: 100%;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
-
 body {
   margin: 0;
-  font-family: var(--font-pila);
-  font-size: var(--cos-mida);
-  line-height: 1.4;
+  background: transparent;
   color: var(--cos);
+  font-family: var(--font-pila);
+  font-size: 1rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Amb el menú de pantalla completa obert, el fons no ha de fer scroll. */
-html.menu-obert, body.menu-obert { overflow: hidden; }
+/* Amb el menú obert, el fons no ha de fer scroll. */
+html.menu-obert,
+body.menu-obert {
+  overflow: hidden;
+}
 
-/* ---------- Utilitats ---------- */
+/* Espai per a l'avís de galetes mentre és visible. La classe la posa main.js. */
+body.amb-galetes {
+  padding-bottom: 13rem;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+figure,
+blockquote {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+  text-wrap: balance;
+  color: var(--tinta);
+}
+
+h1 {
+  font-size: clamp(2.15rem, 5.4vw, 3.55rem);
+  margin-bottom: 1.1rem;
+}
+
+h2 {
+  font-size: clamp(1.55rem, 3.1vw, 2.15rem);
+  margin-bottom: 0.85rem;
+}
+
+h3 {
+  font-size: 1.14rem;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+  margin-bottom: 0.4rem;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+p:last-child,
+ul:last-child,
+ol:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--accent-fosc);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  color: #8f3f20;
+}
+
+strong {
+  font-weight: 600;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.cap :focus-visible,
+.banda :focus-visible,
+.galetes :focus-visible,
+.peu :focus-visible,
+.seccio--negre :focus-visible {
+  outline-color: #f0b394;
+}
+
+::selection {
+  background: var(--terrosa);
+  color: var(--blanc);
+}
+
+/* --------------------------------------------------------------------------
+   Utilitats
+   -------------------------------------------------------------------------- */
 
 .mesura {
-  max-width: var(--max-amplada);
+  width: min(var(--mesura), calc(100% - var(--marge) * 2));
   margin-inline: auto;
-  padding-inline: var(--marge);
 }
 
-.salta {
+.mesura-text {
+  width: min(var(--mesura-text), calc(100% - var(--marge) * 2));
+  margin-inline: auto;
+}
+
+.sr-only {
   position: absolute;
-  left: -9999px;
-  top: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.salt {
+  position: absolute;
+  top: -6rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.7rem 1rem;
   background: var(--negre);
   color: var(--blanc);
-  padding: 0.75rem 1rem;
-  z-index: 100;
+  border-radius: 0 0 var(--radi-petit) var(--radi-petit);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.15s ease-out;
 }
-.salta:focus { left: 0; }
 
-.cella {
-  font-size: var(--cos-mida);
-  margin: 0 0 2em;
-  color: inherit;
-  opacity: 0.75;
+.salt:focus {
+  top: 0;
 }
-.seccio--negre .cella { color: rgba(255, 255, 255, 0.75); }
-.cella::before {
+
+/* Etiqueta de secció (eyebrow) */
+.cella,
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.2em;
+  font-size: 0.79rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent-fosc);
+}
+
+.cella::before,
+.etiqueta::before {
   content: "";
-  display: inline-block;
   width: 0.45em;
   height: 0.45em;
-  margin-right: 0.6em;
-  background: var(--terrosa);
-  transform: translateY(-0.05em);
+  background: currentColor;
+  flex: none;
 }
 
-.titol-display {
-  font-size: var(--display-mida);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  color: var(--tinta);
-  margin: 0;
+.seccio--negre .cella,
+.banda .etiqueta,
+.peu .cella {
+  color: #eaa47f;
 }
 
-.titol-seccio {
-  font-size: var(--seccio-mida);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-  color: var(--blanc);
-  margin: 0 0 0.6em;
-}
-.titol-seccio--fosc { color: var(--tinta); }
-
-/* Revelat en fer scroll (estil declaració Seymourpowell) */
-.revela { opacity: 0; transform: translateY(1.5rem); transition: opacity 0.8s ease, transform 0.8s ease; }
-.revela.es-visible { opacity: 1; transform: none; }
-.revela--1 { transition-delay: 0.15s; }
-.revela--2 { transition-delay: 0.3s; }
-.revela--3 { transition-delay: 0.45s; }
-@media (prefers-reduced-motion: reduce) {
-  .revela { opacity: 1; transform: none; transition: none; }
+.entradeta {
+  font-size: clamp(1.06rem, 1.8vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--tinta-suau);
+  max-width: 36rem;
 }
 
-/* ---------- Capçalera ---------- */
+.entradeta--ample {
+  max-width: 46rem;
+}
+
+/* --------------------------------------------------------------------------
+   Capçalera i navegació
+   És fixa i canvia de tema segons el bloc que té a sota (main.js). Així la
+   portada pot tenir el hero a sang i les pàgines interiors, un fons clar.
+   -------------------------------------------------------------------------- */
 
 .cap {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 50;
   color: var(--blanc);
-  transition: background-color 0.35s ease, color 0.35s ease;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+.cap.sobre-clar {
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--tinta);
+  border-bottom-color: var(--linia);
+}
+
+.cap.sobre-fosc {
+  background: rgba(13, 13, 13, 0.86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--blanc);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.cap.dins-menu {
+  background: var(--negre);
+  color: var(--blanc);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Les pàgines interiors comencen amb la capçalera clara; així no hi ha cap
+   flaix de text blanc sobre fons blanc abans que el JavaScript calculi el tema. */
+body.pagina-interior .cap:not(.sobre-fosc):not(.dins-menu) {
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--tinta);
+  border-bottom-color: var(--linia);
+}
+
+/* Sense JavaScript no hi ha canvi de tema: capçalera fosca i llegible. */
+html:not(.js) .cap {
+  background: var(--negre);
+  color: var(--blanc);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
 }
 
 .cap-fila {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding-block: 1.1rem;
-  padding-inline: var(--marge);
+  gap: 0 1rem;
+  min-height: var(--cap-alcada);
 }
 
 .marca {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  min-height: 44px;
   color: currentColor;
   text-decoration: none;
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: -0.01em;
 }
-.marca svg { width: 1.55rem; height: 1.55rem; }
-.marca-punt { color: var(--terrosa); }
 
-.cap-menu ul {
+.marca svg {
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: none;
+}
+
+.marca-punt,
+.marca .punt {
+  color: var(--terrosa);
+}
+
+.menu {
+  margin-left: auto;
+}
+
+.menu ul {
   display: flex;
-  gap: clamp(1.2rem, 2.5vw, 2.4rem);
-  list-style: none;
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 2.2rem);
   margin: 0;
   padding: 0;
+  list-style: none;
 }
-.cap-menu a {
-  color: currentColor;
-  text-decoration: none;
-  font-size: var(--cos-mida);
+
+.menu a {
   position: relative;
-  padding-block: 0.3rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.3rem 0;
+  color: currentColor;
+  font-size: var(--cos-mida);
+  text-decoration: none;
+  opacity: 0.82;
 }
-.cap-menu a::after {
+
+.menu a::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: 0;
-  width: 100%;
+  right: 0;
+  bottom: 0.35rem;
   height: 1px;
   background: currentColor;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s ease;
 }
-.cap-menu a:hover::after, .cap-menu a:focus-visible::after { transform: scaleX(1); }
 
-/* Estats del cap segons el fons que té a sota (JS) */
-.cap.sobre-clar {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  color: var(--tinta);
-  border-bottom: 1px solid var(--linia-clara);
+.menu a:hover,
+.menu a:focus-visible,
+.menu a[aria-current="page"] {
+  color: currentColor;
+  opacity: 1;
 }
-.cap.sobre-fosc {
-  background: rgba(13, 13, 13, 0.82);
-  backdrop-filter: blur(10px);
-  color: var(--blanc);
+
+.menu a:hover::after,
+.menu a:focus-visible::after,
+.menu a[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 .menu-boto {
   display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 0;
+  border: 0;
+  background: none;
+  color: currentColor;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-/* ---------- Hero fixe de pantalla completa ---------- */
+.menu-boto-text {
+  white-space: nowrap;
+}
+
+.menu-boto-icones {
+  position: relative;
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  flex: none;
+}
+
+.menu-boto-icones span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease, top 0.2s ease;
+}
+
+.menu-boto-icones span:nth-child(1) {
+  top: 0;
+}
+
+.menu-boto-icones span:nth-child(2) {
+  top: 5px;
+}
+
+.menu-boto-icones span:nth-child(3) {
+  top: 10px;
+}
+
+.menu-obert .menu-boto-icones span:nth-child(1) {
+  top: 5px;
+  transform: rotate(45deg);
+}
+
+.menu-obert .menu-boto-icones span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-obert .menu-boto-icones span:nth-child(3) {
+  top: 5px;
+  transform: rotate(-45deg);
+}
+
+/* Les pàgines interiors comencen sota la capçalera fixa. */
+body.pagina-interior main {
+  padding-top: var(--cap-alcada);
+}
+
+/* --------------------------------------------------------------------------
+   Portada: hero fixe de pantalla completa
+   -------------------------------------------------------------------------- */
 
 .hero {
   position: fixed;
@@ -213,22 +497,26 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   background: var(--negre);
   overflow: hidden;
 }
+
 .hero img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
+
 .hero-superior {
   position: fixed;
   inset: 0;
   z-index: -1;
-  /* 0,55 a dalt: el hero té una paret molt clara i el logotip blanc sobre 0,42
-     quedava a ~4,1:1 de contrast (per sota d'AA). */
   background: linear-gradient(180deg, rgba(13, 13, 13, 0.55) 0%, rgba(13, 13, 13, 0.12) 40%, rgba(13, 13, 13, 0.55) 100%);
 }
 
-.hero-espai { height: 100vh; height: 100svh; }
+.hero-espai {
+  height: 100vh;
+  height: 100svh;
+  min-height: 32rem;
+}
 
 .hero-etiqueta {
   position: fixed;
@@ -242,14 +530,24 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   padding: 0 var(--marge) 1.4rem;
   color: var(--blanc);
   pointer-events: none;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.5s ease, padding-bottom 0.35s ease;
 }
+
 .hero-etiqueta p {
   margin: 0;
   font-size: var(--cos-mida);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 2px 18px rgba(0, 0, 0, 0.75);
 }
-.hero-etiqueta.amagat { opacity: 0; }
+
+.hero-etiqueta.amagat {
+  opacity: 0;
+}
+
+/* Mentre l'avís de galetes és visible, l'etiqueta del hero puja per no quedar-hi
+   a sota. */
+body.amb-galetes .hero-etiqueta {
+  padding-bottom: 14rem;
+}
 
 .hero-indicador {
   display: inline-flex;
@@ -257,6 +555,7 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   align-items: center;
   gap: 0.5rem;
 }
+
 .hero-indicador span {
   display: block;
   width: 1px;
@@ -264,35 +563,46 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
   animation: baixa 2.2s ease-in-out infinite;
 }
+
 @keyframes baixa {
   0% { transform: scaleY(0); transform-origin: top; }
   45% { transform: scaleY(1); transform-origin: top; }
   55% { transform: scaleY(1); transform-origin: bottom; }
   100% { transform: scaleY(0); transform-origin: bottom; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero-indicador span { animation: none; }
-}
 
-/* ---------- Manifest (declaració sobre blanc) ---------- */
+/* --------------------------------------------------------------------------
+   Portada: manifest
+   -------------------------------------------------------------------------- */
 
 .manifest {
   position: relative;
   z-index: 2;
   background: var(--blanc);
-  padding-block: clamp(4rem, 9vw, 9rem) clamp(4rem, 9vw, 9rem);
+  padding-block: clamp(4rem, 9vw, 9rem);
   min-height: 92vh;
   display: flex;
   align-items: center;
 }
-.manifest .mesura { width: 100%; }
+
+.titol-display {
+  font-size: var(--display-mida);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--tinta);
+  margin: 0;
+}
 
 .manifest-continua {
   color: var(--tinta);
   margin-top: 0.15em;
   font-weight: 500;
 }
-.manifest-continua .revela { display: inline-block; }
+
+.manifest-continua .revela {
+  display: inline-block;
+}
 
 .manifest-text {
   max-width: 38em;
@@ -302,46 +612,106 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   margin: 2.2em 0 0;
 }
 
-/* ---------- Seccions genèriques ---------- */
+/* Revelat en fer scroll */
+.revela {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.revela.es-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.revela--1 { transition-delay: 0.15s; }
+.revela--2 { transition-delay: 0.3s; }
+.revela--3 { transition-delay: 0.45s; }
+
+/* --------------------------------------------------------------------------
+   Seccions genèriques
+   -------------------------------------------------------------------------- */
 
 .seccio {
   position: relative;
   z-index: 2;
   background: var(--blanc);
-  padding-block: clamp(3.5rem, 7vw, 7rem);
+  padding-block: var(--seccio);
 }
+
 .seccio--negre {
   background: var(--negre);
-  color: var(--cos);
+  color: rgba(255, 255, 255, 0.62);
 }
-.seccio--negre :is(h2, h3) { color: var(--blanc); }
 
-/* ---------- Serveis ---------- */
+.seccio--negre :is(h2, h3) {
+  color: var(--blanc);
+}
 
-.serveis-graella {
+.seccio--linia {
+  border-top: 1px solid var(--linia);
+}
+
+.seccio--passadora {
+  padding-bottom: 0;
+}
+
+.seccio-cap {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.seccio-cap .entradeta {
+  max-width: 44rem;
+}
+
+.titol-seccio {
+  font-size: var(--seccio-mida);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--blanc);
+  margin: 0 0 0.6em;
+}
+
+.titol-seccio--fosc {
+  color: var(--tinta);
+}
+
+/* --------------------------------------------------------------------------
+   Portada: llista de serveis (expertesa)
+   -------------------------------------------------------------------------- */
+
+.expertesa-graella {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: clamp(2rem, 5vw, 6rem);
   align-items: start;
 }
 
-.serveis-col { position: sticky; top: 6.5rem; }
+.expertesa-col {
+  position: sticky;
+  top: calc(var(--cap-alcada) + 2rem);
+}
 
-.serveis-intro {
+.expertesa-intro {
   max-width: 26em;
   color: rgba(255, 255, 255, 0.65);
   margin: 0;
 }
 
-.serveis-llista {
+.expertesa-llista {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.servei + .servei { border-top: 1px solid var(--linia-fosca); }
+.expertesa + .expertesa {
+  border-top: 1px solid var(--linia-fosca);
+}
 
-.servei a {
+.expertesa a {
   display: grid;
   grid-template-columns: 3.2rem minmax(0, 1fr) 2.5rem;
   gap: 1.2rem;
@@ -350,16 +720,23 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   text-decoration: none;
   transition: var(--curs);
 }
-.servei a:hover { background: rgba(255, 255, 255, 0.045); }
-.servei a:focus-visible { outline: 2px solid var(--terrosa); outline-offset: 4px; }
 
-.servei-num {
+.expertesa a:hover {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.expertesa a:focus-visible {
+  outline: 2px solid var(--terrosa);
+  outline-offset: 4px;
+}
+
+.expertesa-num {
   font-size: var(--cos-mida);
   color: var(--terrosa);
   padding-top: 0.55em;
 }
 
-.servei-cos h3 {
+.expertesa-cos h3 {
   font-size: var(--h3-mida);
   font-weight: 500;
   line-height: 1.1;
@@ -367,14 +744,18 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   margin: 0 0 0.45em;
   transition: transform 0.35s ease;
 }
-.servei a:hover .servei-cos h3 { transform: translateX(0.35rem); }
-.servei-cos p {
+
+.expertesa a:hover .expertesa-cos h3 {
+  transform: translateX(0.35rem);
+}
+
+.expertesa-cos p {
   margin: 0;
   max-width: 30em;
   color: rgba(255, 255, 255, 0.62);
 }
 
-.servei-fletxa {
+.expertesa-fletxa {
   font-size: 1.5rem;
   color: var(--blanc);
   opacity: 0;
@@ -382,30 +763,31 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   transition: var(--curs);
   padding-top: 0.35em;
 }
-.servei a:hover .servei-fletxa, .servei a:focus-visible .servei-fletxa {
+
+.expertesa a:hover .expertesa-fletxa,
+.expertesa a:focus-visible .expertesa-fletxa {
   opacity: 1;
   transform: none;
 }
 
-/* ---------- Passadora de treballs ---------- */
-
-.seccio--passadora { padding-bottom: 0; }
+/* --------------------------------------------------------------------------
+   Portada: passadora de treballs
+   -------------------------------------------------------------------------- */
 
 .passadora {
   margin-top: clamp(2rem, 4vw, 4rem);
   position: relative;
-  overflow: hidden; /* el film (500% d'amplada) queda retallat aquí: res sobresurt */
+  overflow: hidden;
 }
 
 .passadora-film {
   display: flex;
   transition: transform 0.65s cubic-bezier(0.65, 0, 0.25, 1);
 }
-@media (prefers-reduced-motion: reduce) {
-  .passadora-film { transition: none; }
-}
 
-.passadora-diapositiva { flex: 0 0 100%; }
+.passadora-diapositiva {
+  flex: 0 0 100%;
+}
 
 .passadora figure {
   margin: 0;
@@ -414,6 +796,7 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   overflow: hidden;
   background: #000;
 }
+
 .passadora img {
   position: absolute;
   inset: 0;
@@ -427,11 +810,12 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   left: var(--marge);
   right: var(--marge);
   bottom: 1.4rem;
-  z-index: 1; /* per damunt del degradat de figure::after */
+  z-index: 1;
   max-width: 40rem;
   color: var(--blanc);
   text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5);
 }
+
 .passadora figure::after {
   content: "";
   position: absolute;
@@ -445,6 +829,7 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   font-size: var(--cos-mida);
   color: rgba(255, 255, 255, 0.85);
 }
+
 .passadora-codi::before {
   content: "";
   display: inline-block;
@@ -453,12 +838,14 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   margin-right: 0.6em;
   background: var(--terrosa);
 }
+
 .passadora figcaption h3 {
   font-size: var(--h3-mida);
   font-weight: 500;
   line-height: 1.1;
   margin: 0;
 }
+
 .passadora figcaption p:last-child {
   margin: 0.5em 0 0;
   color: rgba(255, 255, 255, 0.8);
@@ -485,12 +872,17 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   cursor: pointer;
   transition: var(--curs);
 }
+
 .passadora-boto:hover {
   background: var(--blanc);
   color: var(--negre);
   border-color: var(--blanc);
 }
-.passadora-boto:focus-visible { outline: 2px solid var(--terrosa); outline-offset: 3px; }
+
+.passadora-boto:focus-visible {
+  outline: 2px solid var(--terrosa);
+  outline-offset: 3px;
+}
 
 .passadora-compte {
   margin: 0;
@@ -500,9 +892,9 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   text-align: center;
 }
 
-/* ---------- Per què (blanc) ---------- */
-
-#perque .cella { color: var(--tinta); }
+/* --------------------------------------------------------------------------
+   Portada: per què nosaltres
+   -------------------------------------------------------------------------- */
 
 .perque-graella {
   display: grid;
@@ -515,10 +907,12 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   border-top: 1px solid var(--linia-clara);
   padding-top: 1.4rem;
 }
+
 .perque-num {
-  color: var(--terrosa);
+  color: var(--accent-fosc);
   font-size: var(--cos-mida);
 }
+
 .perque-punt h3 {
   font-size: var(--h3-mida);
   font-weight: 500;
@@ -526,9 +920,15 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   color: var(--tinta);
   margin: 0.55em 0 0.5em;
 }
-.perque-punt p { margin: 0; max-width: 30em; }
 
-/* ---------- Xifres ---------- */
+.perque-punt p {
+  margin: 0;
+  max-width: 30em;
+}
+
+/* --------------------------------------------------------------------------
+   Portada: xifres
+   -------------------------------------------------------------------------- */
 
 .xifres-graella {
   display: grid;
@@ -536,14 +936,17 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   gap: clamp(1.5rem, 3vw, 3rem);
   margin: clamp(2.5rem, 5vw, 5rem) 0 0;
 }
+
 .xifra {
   border-top: 1px solid var(--linia-fosca);
   padding-top: 1.3rem;
 }
+
 .xifra dt {
   font-size: var(--cos-mida);
   color: rgba(255, 255, 255, 0.62);
 }
+
 .xifra dd {
   margin: 0.25em 0 0;
   font-size: clamp(2.6rem, 5.5vw, 4.8rem);
@@ -553,7 +956,9 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   color: var(--blanc);
 }
 
-/* ---------- El taller ---------- */
+/* --------------------------------------------------------------------------
+   Portada: el taller
+   -------------------------------------------------------------------------- */
 
 .taller-graella {
   display: grid;
@@ -562,40 +967,51 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   align-items: center;
 }
 
-.taller-text .titol-seccio { margin-bottom: 0.5em; }
-.taller-text > p { max-width: 34em; }
+.taller-text .titol-seccio {
+  margin-bottom: 0.5em;
+}
+
+.taller-text > p {
+  max-width: 34em;
+}
 
 .taller-dades {
   display: grid;
-  /* La columna de contacte necessita l'amplada del correu sencer. */
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
   gap: 1.5rem;
   margin: 2.5rem 0 0;
   padding-top: 1.4rem;
   border-top: 1px solid var(--linia-clara);
 }
-.taller-dades dd { overflow-wrap: anywhere; }
+
+.taller-dades dd {
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
 .taller-dades dt {
   font-size: var(--cos-mida);
   color: var(--tinta);
   font-weight: 700;
   margin-bottom: 0.4em;
 }
-.taller-dades dd { margin: 0; }
-.taller-dades a { color: var(--tinta); }
+
+.taller-dades a {
+  color: var(--tinta);
+}
 
 .taller-foto {
   margin: 0;
 }
+
 .taller-foto img {
   display: block;
   width: 100%;
-  height: auto; /* els atributs width/height de l'HTML no han de forçar cap alçada */
-  /* L'original és 1600×700 (16:7). El marc 4:3 en retallava el 42 % de l'amplada
-     (es perdien els extrems de la foto d'equip). */
+  height: auto;
   aspect-ratio: 16 / 7;
   object-fit: cover;
 }
+
 .taller-foto figcaption {
   display: flex;
   justify-content: space-between;
@@ -605,7 +1021,921 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   color: var(--gris);
 }
 
-/* ---------- Peu ---------- */
+/* --------------------------------------------------------------------------
+   Pàgines interiors: capçalera de pàgina
+   -------------------------------------------------------------------------- */
+
+.capcalç {
+  padding-block: clamp(2.25rem, 5vw, 3.75rem) clamp(1.75rem, 4vw, 2.75rem);
+  border-bottom: 1px solid var(--linia);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), transparent);
+}
+
+.capcalç h1 {
+  max-width: 20ch;
+}
+
+.capcalç .entradeta {
+  max-width: 44rem;
+}
+
+.fil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+  color: var(--tinta-suau);
+}
+
+.fil li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.fil li + li::before {
+  content: "/";
+  color: var(--linia-forta);
+}
+
+/* --------------------------------------------------------------------------
+   Graelles i targetes
+   -------------------------------------------------------------------------- */
+
+.graella {
+  display: grid;
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+}
+
+.graella--dues {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+}
+
+@media (min-width: 900px) {
+  .graella--parell {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.targeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: clamp(1.3rem, 3vw, 1.75rem);
+  background: var(--blanc);
+  border: 1px solid var(--linia);
+  border-radius: var(--radi);
+  box-shadow: var(--ombra);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.targeta h3 {
+  margin-bottom: 0;
+}
+
+.targeta p {
+  margin-bottom: 0;
+  color: var(--tinta-suau);
+  font-size: 0.99rem;
+}
+
+.targeta .codi {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent-fosc);
+}
+
+.targeta-icona {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 0.35rem;
+  border-radius: 12px;
+  background: var(--accent-clar);
+  color: var(--accent-fosc);
+}
+
+.targeta-icona img {
+  width: 24px;
+  height: 24px;
+}
+
+.targeta-foto {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 0.55rem;
+  border-radius: var(--radi-petit);
+  overflow: hidden;
+  background: var(--linia);
+}
+
+.targeta-foto > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.targeta-foto .targeta-icona {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 1px 4px rgba(25, 27, 29, 0.28);
+}
+
+.targeta-foto .targeta-icona img {
+  width: 22px;
+  height: 22px;
+}
+
+a.targeta {
+  text-decoration: none;
+  color: inherit;
+}
+
+a.targeta:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ombra-alta);
+  border-color: var(--linia-forta);
+}
+
+a.targeta:hover h3 {
+  color: var(--accent-fosc);
+}
+
+a.targeta:hover .targeta-foto > img {
+  transform: scale(1.04);
+}
+
+a.targeta .mes {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-fosc);
+}
+
+a.targeta .mes::after {
+  content: " →";
+}
+
+/* Llistes amb marca */
+.llista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.llista li {
+  position: relative;
+  padding-left: 1.55rem;
+  color: var(--tinta-suau);
+}
+
+.llista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 0.62rem;
+  height: 0.62rem;
+  border: 2px solid var(--accent);
+  border-radius: 2px;
+}
+
+.llista--nombres {
+  counter-reset: pas;
+  gap: 1.15rem;
+}
+
+.llista--nombres li {
+  counter-increment: pas;
+  padding-left: 2.6rem;
+  color: inherit;
+}
+
+.llista--nombres li::before {
+  content: counter(pas, decimal-leading-zero);
+  top: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent-fosc);
+}
+
+/* Fotografia ampla de secció */
+.foto-ampla {
+  margin: clamp(1.75rem, 4vw, 2.75rem) 0 0;
+}
+
+.foto-ampla img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  border: 1px solid var(--linia);
+  border-radius: var(--radi);
+  box-shadow: var(--ombra);
+  background: var(--linia);
+}
+
+.foto-ampla figcaption {
+  margin-top: 0.55rem;
+  font-size: 0.86rem;
+  color: var(--tinta-suau);
+}
+
+/* Banda fosca */
+.banda {
+  background: var(--negre);
+  color: rgba(255, 255, 255, 0.62);
+  padding-block: var(--seccio);
+}
+
+.banda h2 {
+  color: #fff;
+}
+
+.banda .etiqueta {
+  color: #eaa47f;
+}
+
+.banda p {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.banda a {
+  color: #f3b795;
+}
+
+.banda a:hover {
+  color: #fff;
+}
+
+.banda .graella {
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.banda-punt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.banda-punt .numero {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #eaa47f;
+}
+
+.banda-punt h3 {
+  color: #fff;
+  font-size: 1.05rem;
+}
+
+.banda-punt p {
+  margin: 0;
+  font-size: 0.97rem;
+}
+
+/* Xifres de les pàgines interiors */
+.xifres {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.xifres li {
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--accent);
+}
+
+.xifres .xifra {
+  display: block;
+  font-size: clamp(1.8rem, 3.6vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--tinta);
+}
+
+.xifres .etiqueta-xifra {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--tinta-suau);
+}
+
+.banda .xifres li {
+  border-top-color: #d98a5f;
+}
+
+.banda .xifres .xifra {
+  color: #fff;
+}
+
+.banda .xifres .etiqueta-xifra {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* Cita / testimoni */
+.cita {
+  margin: 0;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  background: var(--blanc);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radi) var(--radi) 0;
+  box-shadow: var(--ombra);
+}
+
+.cita p {
+  font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+}
+
+.cita footer {
+  font-size: 0.9rem;
+  color: var(--tinta-suau);
+}
+
+/* --------------------------------------------------------------------------
+   Serveis: blocs detallats
+   -------------------------------------------------------------------------- */
+
+.servei {
+  display: grid;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding-block: clamp(1.75rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--linia);
+}
+
+.servei:last-of-type {
+  border-bottom: 1px solid var(--linia);
+}
+
+.servei-cap {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.servei-num {
+  flex: none;
+  min-width: 2.2rem;
+  padding-top: 0.1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-fosc);
+}
+
+.servei h2 {
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+  margin-bottom: 0.5rem;
+}
+
+.servei p {
+  color: var(--tinta-suau);
+}
+
+.servei-foto {
+  margin: 0 0 1rem;
+}
+
+.servei-foto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--linia);
+  border-radius: var(--radi-petit);
+  background: var(--linia);
+}
+
+.servei-dades {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+
+.servei-dades div {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--linia);
+}
+
+.servei-dades dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tinta-suau);
+}
+
+.servei-dades dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+}
+
+/* Taula simple */
+.taula-embolcall {
+  overflow-x: auto;
+  border: 1px solid var(--linia);
+  border-radius: var(--radi);
+  background: var(--blanc);
+  box-shadow: var(--ombra);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.96rem;
+  min-width: 34rem;
+}
+
+caption {
+  padding: 0.9rem 1.1rem;
+  text-align: left;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-suau);
+  border-bottom: 1px solid var(--linia);
+}
+
+th,
+td {
+  padding: 0.75rem 1.1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--linia);
+}
+
+th {
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tinta-suau);
+  background: #f7f5f1;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Qui som: departaments, seus, cronologia i equip
+   -------------------------------------------------------------------------- */
+
+.departament {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: clamp(1.25rem, 3vw, 1.6rem);
+  background: var(--blanc);
+  border: 1px solid var(--linia);
+  border-radius: var(--radi);
+  box-shadow: var(--ombra);
+}
+
+.departament .etiqueta {
+  margin-bottom: 0.15rem;
+  font-size: 0.7rem;
+}
+
+.departament h3 {
+  font-size: 1.12rem;
+}
+
+.departament p {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--tinta-suau);
+}
+
+.seus {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.seu {
+  padding: clamp(1.4rem, 3vw, 1.85rem);
+  border: 1px solid var(--linia);
+  border-radius: var(--radi);
+  background: var(--blanc);
+  box-shadow: var(--ombra);
+}
+
+.seu--actual {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), var(--ombra);
+}
+
+.seu h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.seu .distintiu {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-clar);
+  color: var(--accent-fosc);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.seu address {
+  font-style: normal;
+  margin-bottom: 0.75rem;
+  color: var(--tinta-suau);
+}
+
+.seu p {
+  font-size: 0.96rem;
+  color: var(--tinta-suau);
+}
+
+.cronologia {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 2px solid var(--linia);
+}
+
+.cronologia li {
+  position: relative;
+  padding: 0 0 1.4rem 1.6rem;
+}
+
+.cronologia li::before {
+  content: "";
+  position: absolute;
+  left: -0.42rem;
+  top: 0.45rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--blanc);
+  border: 2px solid var(--accent);
+}
+
+.cronologia li:last-child {
+  padding-bottom: 0;
+}
+
+.cronologia .any {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-fosc);
+}
+
+.cronologia p {
+  margin: 0.1rem 0 0;
+  font-size: 0.97rem;
+  color: var(--tinta-suau);
+}
+
+.equip {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--linia);
+}
+
+.equip h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.equip .rol {
+  font-size: 0.88rem;
+  color: var(--tinta-suau);
+  margin: 0;
+}
+
+.equip .dept {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-fosc);
+}
+
+/* --------------------------------------------------------------------------
+   Contacte
+   -------------------------------------------------------------------------- */
+
+.contacte-graella {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.dades-contacte {
+  display: grid;
+  gap: 1.15rem;
+  margin: 0;
+}
+
+.dades-contacte > div {
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--linia);
+}
+
+.dades-contacte dt {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tinta-suau);
+  margin-bottom: 0.25rem;
+}
+
+.dades-contacte dd {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.dades-contacte dd a {
+  font-weight: 600;
+}
+
+.dades-contacte address {
+  font-style: normal;
+  line-height: 1.55;
+}
+
+.formulari {
+  padding: clamp(1.3rem, 3.5vw, 2rem);
+  background: var(--blanc);
+  border: 1px solid var(--linia);
+  border-radius: var(--radi);
+  box-shadow: var(--ombra);
+}
+
+.formulari h2 {
+  font-size: clamp(1.35rem, 2.6vw, 1.6rem);
+  margin-bottom: 0.4rem;
+}
+
+.formulari > p {
+  font-size: 0.95rem;
+  color: var(--tinta-suau);
+}
+
+.camps {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.5rem;
+}
+
+.camp {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.camp label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.camp .obligatori {
+  color: var(--accent-fosc);
+}
+
+.camp input,
+.camp textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  background: var(--blanc);
+  color: var(--tinta);
+  border: 1px solid var(--linia-forta);
+  border-radius: var(--radi-petit);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.45;
+  min-height: 46px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.camp textarea {
+  min-height: 9.5rem;
+  resize: vertical;
+}
+
+.camp input:hover,
+.camp textarea:hover {
+  border-color: var(--tinta-suau);
+}
+
+.camp input:focus,
+.camp textarea:focus {
+  background: var(--blanc);
+  border-color: var(--accent);
+}
+
+.camp .ajuda {
+  font-size: 0.82rem;
+  color: var(--tinta-suau);
+}
+
+.camp .error {
+  display: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-fosc);
+}
+
+.camp[data-error="si"] input,
+.camp[data-error="si"] textarea {
+  border-color: var(--accent);
+  background: #fdf2ec;
+}
+
+.camp[data-error="si"] .error {
+  display: block;
+}
+
+.formulari-accions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.35rem;
+}
+
+.avis-formulari {
+  margin: 0.9rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radi-petit);
+  font-size: 0.93rem;
+  background: var(--accent-clar);
+  color: var(--accent-fosc);
+  border: 1px solid #e3c3b1;
+}
+
+.avis-formulari[hidden] {
+  display: none;
+}
+
+.avis-formulari--bo {
+  background: #eef3e8;
+  border-color: #cdd9c1;
+  color: #35452c;
+}
+
+.nota {
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--linia-forta);
+  background: #faf9f6;
+  border-radius: 0 var(--radi-petit) var(--radi-petit) 0;
+  font-size: 0.92rem;
+  color: var(--tinta-suau);
+}
+
+.nota strong {
+  color: var(--tinta);
+}
+
+/* --------------------------------------------------------------------------
+   Botons
+   -------------------------------------------------------------------------- */
+
+.botons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.boto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: var(--radi-petit);
+  background: var(--accent-fosc);
+  color: var(--blanc);
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.boto:hover {
+  background: #8f3f20;
+  color: var(--blanc);
+}
+
+.boto--fantasma {
+  background: transparent;
+  color: var(--tinta);
+  border-color: var(--linia-forta);
+}
+
+.boto--fantasma:hover {
+  background: var(--blanc);
+  border-color: var(--tinta-suau);
+  color: var(--tinta);
+}
+
+.banda .boto--fantasma {
+  color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.banda .boto--fantasma:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--blanc);
+  color: #fff;
+}
+
+.banda .boto {
+  background: var(--blanc);
+  color: var(--negre);
+}
+
+.banda .boto:hover {
+  background: #fff;
+  color: var(--negre);
+}
+
+/* Crida final a l'acció de les pàgines interiors */
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.6rem, 4vw, 2.6rem);
+  background: var(--blanc);
+  border: 1px solid var(--linia);
+  border-radius: var(--radi);
+  box-shadow: var(--ombra);
+}
+
+.cta > div:first-child {
+  max-width: 34rem;
+}
+
+.cta h2 {
+  margin-bottom: 0.5rem;
+}
+
+.cta p {
+  margin-bottom: 0;
+  color: var(--tinta-suau);
+}
+
+/* --------------------------------------------------------------------------
+   Peu
+   -------------------------------------------------------------------------- */
 
 .peu {
   position: relative;
@@ -613,204 +1943,630 @@ html.menu-obert, body.menu-obert { overflow: hidden; }
   background: var(--negre);
   color: rgba(255, 255, 255, 0.62);
   padding-block: clamp(3.5rem, 7vw, 7rem) 1.6rem;
+  font-size: 0.93rem;
 }
-.peu .cella { color: rgba(255, 255, 255, 0.75); }
 
-.peu-cta { margin: 0 0 0.2em; }
-.peu-cta a {
+.peu .cella {
+  color: #eaa47f;
+}
+
+.peu-cta {
+  margin: 0 0 0.2em;
+}
+
+.peu-cta a,
+.peu-cta-continua a {
   color: var(--blanc);
   text-decoration: none;
 }
-.peu-cta a:hover { text-decoration: underline; text-decoration-thickness: 0.04em; text-underline-offset: 0.12em; }
+
+.peu-cta a:hover,
+.peu-cta-continua a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.12em;
+}
 
 .peu-cta-continua {
   font-weight: 300;
   color: var(--blanc);
   margin: 0 0 clamp(2.5rem, 5vw, 5rem);
 }
-.peu-cta-continua a {
-  color: var(--blanc);
-  text-decoration: none;
-}
-.peu-cta-continua a:hover { text-decoration: underline; text-decoration-thickness: 0.04em; text-underline-offset: 0.12em; }
 
 .peu-graella {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   padding-top: 1.6rem;
   border-top: 1px solid var(--linia-fosca);
 }
-.peu-graella h2 {
-  font-size: var(--cos-mida);
+
+.peu h2 {
+  font-size: 0.76rem;
   font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
   color: var(--blanc);
   margin: 0 0 0.6em;
 }
-.peu-graella p { margin: 0; }
-.peu-graella a {
-  color: var(--blanc);
+
+.peu p {
+  margin: 0 0 0.4rem;
+}
+
+.peu address {
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.peu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.peu li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  color: rgba(255, 255, 255, 0.62);
   text-decoration: none;
 }
-.peu-graella a:hover { text-decoration: underline; }
+
+.peu li a:hover {
+  color: var(--blanc);
+  text-decoration: underline;
+}
+
+.peu-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.7rem;
+  color: var(--blanc);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.peu-marca svg {
+  width: 22px;
+  height: 22px;
+}
+
+.peu-marca:hover {
+  color: var(--blanc);
+  text-decoration: underline;
+}
 
 .peu-legal {
   margin: 3.5rem 0 0.8rem;
-  font-size: var(--cos-mida);
+  font-size: 0.86rem;
   color: rgba(255, 255, 255, 0.58);
 }
+
 .peu-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.peu-legal a:hover { color: var(--blanc); }
+
+.peu-legal a:hover {
+  color: var(--blanc);
+}
 
 .peu-baix {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 0.5rem 2rem;
   border-top: 1px solid var(--linia-fosca);
   padding-top: 1rem;
-  font-size: var(--cos-mida);
+  font-size: 0.86rem;
   color: rgba(255, 255, 255, 0.58);
 }
-.peu-baix p { margin: 0; }
 
-/* ---------- Menú de pantalla completa ---------- */
+.peu-baix p {
+  margin: 0;
+}
 
-.menu-ple {
+.peu-baix button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.86rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  min-height: 34px;
+}
+
+.peu-baix button:hover {
+  color: var(--blanc);
+}
+
+/* --------------------------------------------------------------------------
+   Avís de galetes
+   -------------------------------------------------------------------------- */
+
+.galetes {
   position: fixed;
-  inset: 0;
-  z-index: 60;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 80;
   background: var(--negre);
   color: var(--blanc);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  /* Espai per a la capçalera fixa i scroll propi en pantalles baixes. */
-  padding: 5rem var(--marge) 2rem;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  border-top: 3px solid var(--accent);
+  box-shadow: 0 -12px 30px -20px rgba(0, 0, 0, 0.6);
 }
-.menu-ple.obert {
-  display: flex;
-  /* Amb el menú obert desapareix la barra de scroll; compensem l'amplada perquè
-     el contingut centrat no es desplaci (el JS hi posa --barra-scroll). */
-  padding-right: calc(var(--marge) + var(--barra-scroll, 0px));
-}
-.menu-ple[hidden] { display: none; }
 
-.menu-ple ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.galetes[hidden] {
+  display: none;
+}
+
+.galetes-fila {
   display: flex;
   flex-direction: column;
-  gap: 0.4em;
+  gap: 0.9rem;
+  padding-block: 1rem;
 }
-.menu-ple a {
+
+.galetes p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 52rem;
+}
+
+.galetes a {
+  color: #f3b795;
+}
+
+.galetes-accions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.galetes .boto {
+  flex: 1 1 9rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  font-size: 0.93rem;
+  background: var(--blanc);
+  color: var(--negre);
+}
+
+.galetes .boto:hover {
+  background: #fff;
+  color: var(--negre);
+}
+
+.galetes .boto--fantasma {
+  background: transparent;
   color: var(--blanc);
-  text-decoration: none;
-  font-size: var(--display-mida);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.galetes .boto--fantasma:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--blanc);
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Pàgina 404
+   -------------------------------------------------------------------------- */
+
+.error-pagina {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - var(--cap-alcada));
+  padding-block: clamp(2.5rem, 8vw, 5rem);
+  text-align: center;
+}
+
+.error-pagina .mesura-text {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.error-codi {
+  margin: 0;
+  font-size: clamp(3.5rem, 12vw, 6.5rem);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: var(--accent);
 }
-.menu-ple a:hover, .menu-ple a:focus { color: var(--terrosa); }
-.menu-ple-peu {
-  margin-top: 2.5rem;
-  font-size: var(--cos-mida);
+
+.error-pagina h1 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  margin-bottom: 0.35rem;
 }
-/* Els enllaços de contacte no han d'heretar la mida display dels enllaços del menú. */
-.menu-ple-peu a {
-  color: rgba(255, 255, 255, 0.75);
-  text-decoration: none;
-  font-size: var(--cos-mida);
+
+.error-pagina .entradeta {
+  margin-bottom: 1.5rem;
+}
+
+.error-pagina .nota {
+  border: 1px solid var(--linia);
+  border-radius: var(--radi-petit);
+  text-align: center;
+}
+
+.error-pagina svg {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0.5rem;
+  color: var(--tinta-suau);
+}
+
+/* --------------------------------------------------------------------------
+   Pàgines legals
+   Lectura llarga: l'amplada la fixa .mesura-text (~75 caràcters) i aquí
+   s'hi afegeix interlineat ampli, ritme vertical i taules llegibles.
+   -------------------------------------------------------------------------- */
+
+.legal {
+  max-width: 38rem;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.legal > h2 {
+  margin-top: 2.6rem;
+}
+
+.legal > h3 {
+  margin-top: 1.9rem;
+}
+
+.legal > h2:first-of-type {
+  margin-top: 0;
+}
+
+.legal ul,
+.legal ol {
+  margin-bottom: 1.1rem;
+  padding-left: 1.3rem;
+}
+
+.legal li {
+  margin-bottom: 0.5rem;
+  padding-left: 0.15rem;
+}
+
+.legal li:last-child {
+  margin-bottom: 0;
+}
+
+.legal li > ul,
+.legal li > ol {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.legal .taula-embolcall {
+  margin-block: 1.4rem;
+}
+
+.legal table {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.legal th,
+.legal td {
+  padding: 0.7rem 0.85rem;
+}
+
+.legal th[scope="row"] {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9rem;
+  color: var(--tinta);
+  background: transparent;
+}
+
+.legal blockquote {
+  margin: 1.6rem 0;
+  padding: 1rem 1.2rem;
+  border-left: 3px solid var(--accent);
+  background: var(--blanc);
+  border-radius: 0 var(--radi-petit) var(--radi-petit) 0;
+  color: var(--tinta-suau);
+}
+
+.legal blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.legal code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: #f1ece4;
+  font-size: 0.9em;
   overflow-wrap: anywhere;
 }
 
-.menu-boto.obert { color: var(--blanc); }
-.menu-boto.obert .menu-boto-text::after { content: " ×"; }
-
-/* ---------- Enfocament visible ---------- */
-
-a:focus-visible, button:focus-visible {
-  outline: 2px solid var(--terrosa);
-  outline-offset: 3px;
+.legal .nota {
+  margin-block: 1.4rem;
 }
 
-/* Ancoratges sota la capçalera fixa */
-section[id], footer[id], main[id] {
-  scroll-margin-top: 4.2rem;
+.legal-tancament {
+  margin-top: 2.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--linia);
 }
 
-/* Capçalera per damunt del menú de pantalla completa */
-.cap.dins-menu {
-  z-index: 70;
-  background: transparent;
-  border-bottom: 0;
-  color: var(--blanc);
+.legal-enllacos {
+  margin-top: 1.6rem;
 }
-/* Manté el botó «Menú» al mateix lloc quan el menú treu la barra de scroll. */
-.cap.dins-menu .cap-fila { padding-right: calc(var(--marge) + var(--barra-scroll, 0px)); }
 
-::selection { background: var(--terrosa); color: var(--blanc); }
+.legal-enllacos .etiqueta {
+  margin-bottom: 0.4rem;
+}
 
-/* ---------- Responsive ---------- */
+.legal-enllacos ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
-@media (max-width: 62em) {
-  .cap-menu { display: none; }
-  .menu-boto {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    background: none;
-    border: 0;
-    color: currentColor;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-    /* Objectiu tàctil de 44 px sense engrandir la capçalera. */
-    padding: 0.7rem 0;
-    margin-block: -0.4rem;
+.legal-enllacos li {
+  margin: 0;
+  padding: 0;
+}
+
+.legal-enllacos a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+}
+
+/* --------------------------------------------------------------------------
+   Adaptació: tauleta i escriptori
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 899px) {
+  /* Sense JS el menú queda visible i es reparteix en dues línies. */
+  .js .menu {
+    display: none;
+    width: 100%;
+    margin-left: 0;
+    padding-bottom: 0.75rem;
   }
-  .menu-boto-icones {
+
+  .js .menu-obert .menu {
+    display: block;
+    max-height: calc(100vh - var(--cap-alcada));
+    max-height: calc(100svh - var(--cap-alcada));
+    overflow-y: auto;
+  }
+
+  .js .menu-boto {
     display: inline-flex;
+  }
+
+  .menu ul {
     flex-direction: column;
-    gap: 5px;
-  }
-  .menu-boto-icones span {
-    width: 1.5rem;
-    height: 2px;
-    background: currentColor;
-    transition: var(--curs);
+    align-items: stretch;
+    gap: 0.1rem;
   }
 
-  .serveis-graella, .taller-graella { grid-template-columns: 1fr; }
-  .serveis-col { position: static; }
-  .xifres-graella { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .taller-dades { grid-template-columns: 1fr; gap: 1.2rem; }
-  .passadora-controls { justify-content: space-between; }
+  .menu a {
+    min-height: 46px;
+    padding: 0 0.75rem;
+    font-size: 1rem;
+  }
+
+  .menu a::after {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.4rem;
+  }
+
+  .cap-fila {
+    padding-block: 0.55rem;
+  }
+
+  .expertesa-graella,
+  .taller-graella {
+    grid-template-columns: 1fr;
+  }
+
+  .expertesa-col {
+    position: static;
+  }
+
+  .xifres-graella {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .taller-dades {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .passadora-controls {
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 720px) {
+  body.amb-galetes {
+    padding-bottom: 7rem;
+  }
+
+  body.amb-galetes .hero-etiqueta {
+    padding-bottom: 7.5rem;
+  }
+
+  .galetes-fila {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .galetes-accions {
+    flex: none;
+  }
+
+  .galetes .boto {
+    flex: none;
+    min-width: 7.5rem;
+  }
+
+  .camps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .camp--ample {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 900px) {
+  .contacte-graella {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  .servei {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3rem;
+  }
+
+  .servei-cos {
+    padding-top: 0.15rem;
+  }
+
+  .peu-graella {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
 }
 
 @media (max-width: 40em) {
-  .servei a { grid-template-columns: 2.2rem minmax(0, 1fr); }
-  .servei-fletxa { display: none; }
-  /* Dues columnes de 144 px fan els títols i paràgrafs massa estrets al mòbil. */
-  .perque-graella { grid-template-columns: 1fr; }
-  /* La imatge 16:9 feia 202 px d'alt i la llegenda en tapava la meitat. */
-  .passadora figure { aspect-ratio: 4 / 3; }
-  .passadora figcaption { bottom: 1rem; }
-  .passadora figcaption h3 { font-size: 1.2rem; }
-  .passadora figcaption p:last-child { font-size: 0.9rem; }
-  .peu-graella { grid-template-columns: 1fr; }
-  .hero-etiqueta p { max-width: 16em; }
+  .expertesa a {
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+  }
+
+  .expertesa-fletxa {
+    display: none;
+  }
+
+  .perque-graella {
+    grid-template-columns: 1fr;
+  }
+
+  .passadora figure {
+    aspect-ratio: 4 / 3;
+  }
+
+  .passadora figcaption {
+    bottom: 1rem;
+  }
+
+  .passadora figcaption h3 {
+    font-size: 1.2rem;
+  }
+
+  .passadora figcaption p:last-child {
+    font-size: 0.9rem;
+  }
+
+  .peu-graella {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-etiqueta p {
+    max-width: 16em;
+  }
 }
 
 @media (max-width: 30em) {
-  /* A 360 px les dues dades de la foto xocaven i partien en dues línies. */
-  .taller-foto figcaption { flex-direction: column; gap: 0.15rem; }
+  .taller-foto figcaption {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Preferències de l'usuari
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .revela {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-indicador span {
+    animation: none;
+  }
+
+  .passadora-film {
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .boto,
+  .targeta,
+  .formulari {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* Impressió: treu navegació i galetes */
+@media print {
+  .cap,
+  .galetes,
+  .salt,
+  .botons,
+  .passadora-controls {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+
+  .targeta,
+  .formulari {
+    box-shadow: none;
+    border: 1px solid #999;
+  }
 }

@@ -17,12 +17,12 @@
   <link rel="stylesheet" href="css/estil.css">
 </head>
 <body>
-  <a class="salta" href="#manifest">Salta al contingut</a>
+  <a class="salt" href="#manifest">Salta al contingut</a>
 
   <!-- Capçalera fixa -->
   <header class="cap" id="cap">
-    <div class="cap-fila">
-      <a class="marca" href="#manifest" aria-label="prodesign.cat, torna a l'inici">
+    <div class="mesura cap-fila">
+      <a class="marca" href="index.html" aria-label="prodesign.cat, inici">
         <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
           <path d="M3 12V3h9M28 3h9v9M37 28v9h-9M12 37H3v-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
           <rect x="14" y="14" width="12" height="12" fill="#c9673c"/>
@@ -30,37 +30,21 @@
         <span>prodesign<span class="marca-punt">.</span>cat</span>
       </a>
 
-      <nav class="cap-menu" aria-label="Navegació principal">
-        <ul>
-          <li><a href="#serveis">Serveis</a></li>
-          <li><a href="#treballs">Treballs</a></li>
-          <li><a href="#taller">El taller</a></li>
-          <li><a href="#contacte">Contacte</a></li>
-        </ul>
-      </nav>
-
-      <button class="menu-boto" type="button" aria-expanded="false" aria-controls="menu-ple" aria-label="Obre el menú">
-        <span class="menu-boto-icones" aria-hidden="true"><span></span><span></span></span>
+      <button class="menu-boto" type="button" aria-expanded="false" aria-controls="menu" aria-label="Obre el menú">
+        <span class="menu-boto-icones" aria-hidden="true"><span></span><span></span><span></span></span>
         <span class="menu-boto-text">Menú</span>
       </button>
+
+      <nav class="menu" id="menu" aria-label="Navegació principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Inici</a></li>
+          <li><a href="serveis.html">Serveis</a></li>
+          <li><a href="qui-som.html">Qui som</a></li>
+          <li><a href="contacte.html">Contacte</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
-
-  <!-- Menú de pantalla completa (mòbil) -->
-  <div class="menu-ple" id="menu-ple" hidden>
-    <nav aria-label="Menú ampliat">
-      <ul>
-        <li><a href="#serveis">Serveis</a></li>
-        <li><a href="#treballs">Treballs</a></li>
-        <li><a href="#taller">El taller</a></li>
-        <li><a href="#contacte">Contacte</a></li>
-      </ul>
-      <p class="menu-ple-peu">
-        <a href="tel:+34972264180">972 26 41 80</a><br>
-        <a href="mailto:garrotxa@prodesign.cat">garrotxa@prodesign.cat</a>
-      </p>
-    </nav>
-  </div>
 
   <main id="manifest">
 
@@ -85,65 +69,65 @@
       </div>
     </section>
 
-    <!-- Serveis: llista tipus "Our Expertise" sobre fons negre -->
+    <!-- Serveis: llista numerada sobre fons negre -->
     <section class="seccio seccio--negre" id="serveis" aria-labelledby="titol-serveis">
       <div class="mesura">
-        <div class="serveis-graella">
-          <div class="serveis-col">
+        <div class="expertesa-graella">
+          <div class="expertesa-col">
             <p class="cella">Serveis</p>
             <h2 id="titol-serveis" class="titol-seccio">Cinc maneres de tenir la peça a les mans.</h2>
-            <p class="serveis-intro">Cada servei es pot contractar sol. Tots passen per la mateixa oficina tècnica i el mateix taller: les decisions es prenen amb la peça davant, no només al CAD.</p>
+            <p class="expertesa-intro">Cada servei es pot contractar sol. Tots passen per la mateixa oficina tècnica i el mateix taller: les decisions es prenen amb la peça davant, no només al CAD.</p>
           </div>
 
-          <ol class="serveis-llista">
-            <li class="servei">
-              <a href="#treballs">
-                <span class="servei-num">01</span>
-                <span class="servei-cos">
+          <ol class="expertesa-llista">
+            <li class="expertesa">
+              <a href="serveis.html#prototipatge">
+                <span class="expertesa-num">01</span>
+                <span class="expertesa-cos">
                   <h3>Prototipatge</h3>
                   <p>Models d'estil i prototips funcionals. Volums a escala 1:1 en argila, resina i mecanitzat CNC per validar el disseny abans de fabricar utillatge.</p>
                 </span>
-                <span class="servei-fletxa" aria-hidden="true">→</span>
+                <span class="expertesa-fletxa" aria-hidden="true">→</span>
               </a>
             </li>
-            <li class="servei">
-              <a href="#treballs">
-                <span class="servei-num">02</span>
-                <span class="servei-cos">
+            <li class="expertesa">
+              <a href="serveis.html#impressio-3d">
+                <span class="expertesa-num">02</span>
+                <span class="expertesa-cos">
                   <h3>Fabricació additiva</h3>
                   <p>Impressió 3D FDM, SLA i SLS en peces de fins a 900 mm. Peces visuals, útils de muntatge i carcasses en 24–72 hores.</p>
                 </span>
-                <span class="servei-fletxa" aria-hidden="true">→</span>
+                <span class="expertesa-fletxa" aria-hidden="true">→</span>
               </a>
             </li>
-            <li class="servei">
-              <a href="#treballs">
-                <span class="servei-num">03</span>
-                <span class="servei-cos">
+            <li class="expertesa">
+              <a href="serveis.html#utillatge">
+                <span class="expertesa-num">03</span>
+                <span class="expertesa-cos">
                   <h3>Utillatge</h3>
                   <p>Gàlibs de control, plantilles i dispositius de muntatge pensats perquè l'operari no hagi d'interpretar un plànol.</p>
                 </span>
-                <span class="servei-fletxa" aria-hidden="true">→</span>
+                <span class="expertesa-fletxa" aria-hidden="true">→</span>
               </a>
             </li>
-            <li class="servei">
-              <a href="#treballs">
-                <span class="servei-num">04</span>
-                <span class="servei-cos">
+            <li class="expertesa">
+              <a href="serveis.html#assajos">
+                <span class="expertesa-num">04</span>
+                <span class="expertesa-cos">
                   <h3>Assajos i validació</h3>
                   <p>Mesura per coordenades, assajos de muntatge i informe de no conformitats amb proposta de correcció.</p>
                 </span>
-                <span class="servei-fletxa" aria-hidden="true">→</span>
+                <span class="expertesa-fletxa" aria-hidden="true">→</span>
               </a>
             </li>
-            <li class="servei">
-              <a href="#treballs">
-                <span class="servei-num">05</span>
-                <span class="servei-cos">
+            <li class="expertesa">
+              <a href="serveis.html#serie-curta">
+                <span class="expertesa-num">05</span>
+                <span class="expertesa-cos">
                   <h3>Sèrie curta</h3>
                   <p>De 50 a 500 unitats per validar el procés abans de la sèrie gran: termoconformat, composites, pintura i muntatge.</p>
                 </span>
-                <span class="servei-fletxa" aria-hidden="true">→</span>
+                <span class="expertesa-fletxa" aria-hidden="true">→</span>
               </a>
             </li>
           </ol>
@@ -250,7 +234,7 @@
       </div>
     </section>
 
-    <!-- Xifres: tipografia gran sobre negre, estil "114 Awards" -->
+    <!-- Xifres: tipografia gran sobre negre -->
     <section class="seccio seccio--negre" id="xifres" aria-labelledby="titol-xifres">
       <div class="mesura">
         <p class="cella">La delegació, en xifres</p>
@@ -308,25 +292,46 @@
       </div>
     </section>
 
-    <!-- Contacte / peu: CTA gegant sobre negre, estil "Ready to shape the future?" -->
+    <!-- Contacte / peu: CTA gegant sobre negre -->
     <footer class="peu" id="contacte">
       <div class="mesura">
         <p class="cella">Contacte</p>
-        <p class="peu-cta titol-display"><a href="mailto:garrotxa@prodesign.cat">Tens un plànol<br>i una data?</a></p>
-        <p class="peu-cta-continua titol-display"><a href="mailto:garrotxa@prodesign.cat">Parlem-ne.</a></p>
+        <p class="peu-cta titol-display"><a href="contacte.html">Tens un plànol<br>i una data?</a></p>
+        <p class="peu-cta-continua titol-display"><a href="contacte.html">Parlem-ne.</a></p>
 
         <div class="peu-graella">
           <div>
-            <h2>El taller</h2>
-            <p>Polígon Les Tries, nau 8<br>17800 Olot (Girona)<br>Catalunya</p>
+            <a class="peu-marca" href="index.html">
+              <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                <path d="M3 12V3h9M28 3h9v9M37 28v9h-9M12 37H3v-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
+                <rect x="14" y="14" width="12" height="12" fill="#c9673c"/>
+              </svg>
+              prodesign<span class="marca-punt">.</span>cat
+            </a>
+            <p>Disseny i fabricació de prototips per al sector de l'automoció. Delegació de la Garrotxa.</p>
+            <address>
+              Polígon Les Tries, nau 8<br>
+              17800 Olot (Girona)
+            </address>
           </div>
+
           <div>
-            <h2>Truca'ns</h2>
-            <p><a href="tel:+34972264180">972 26 41 80</a></p>
+            <h2>Navegació</h2>
+            <ul>
+              <li><a href="index.html">Inici</a></li>
+              <li><a href="serveis.html">Serveis</a></li>
+              <li><a href="qui-som.html">Qui som</a></li>
+              <li><a href="contacte.html">Contacte</a></li>
+            </ul>
           </div>
+
           <div>
-            <h2>Escriu-nos</h2>
-            <p><a href="mailto:garrotxa@prodesign.cat">garrotxa@prodesign.cat</a></p>
+            <h2>Contacte</h2>
+            <ul>
+              <li><a href="mailto:garrotxa@prodesign.cat">garrotxa@prodesign.cat</a></li>
+              <li><a href="tel:+34972264180">972 26 41 80</a></li>
+              <li><a href="contacte.html#galetes-i-dades">Galetes i dades</a></li>
+            </ul>
           </div>
         </div>
 
@@ -339,12 +344,23 @@
         </p>
         <div class="peu-baix">
           <p>© <span id="any">2026</span> prodesign.cat · Disseny i fabricació de prototips per al sector de l'automoció · Delegació de la Garrotxa</p>
-          <p>Polígon Les Tries, nau 8 · 17800 Olot</p>
+          <p><button type="button" data-galetes="configurar">Canviar la meva tria de galetes</button></p>
         </div>
       </div>
     </footer>
 
   </main>
+
+  <aside class="galetes" id="avis-galetes" aria-label="Avís de galetes" hidden>
+    <div class="mesura galetes-fila">
+      <p><strong>Galetes.</strong> Només fem servir l'emmagatzematge local per recordar la teva tria. Sense analítica, publicitat ni serveis de tercers. <a href="contacte.html#galetes-i-dades">Més informació</a>.</p>
+      <div class="galetes-accions">
+        <button class="boto" type="button" data-galetes="acceptar">Acceptar</button>
+        <button class="boto boto--fantasma" type="button" data-galetes="rebutjar">Rebutjar</button>
+      </div>
+    </div>
+  </aside>
+  <p class="sr-only" role="status" aria-live="polite" id="estat-galetes"></p>
 
   <script src="js/main.js" defer></script>
 </body>

@@ -25,18 +25,18 @@ web/
 │   ├── privacitat.html Política de privacitat (RGPD i LOPDGDD)
 │   └── cookies.html    Política de galetes (art. 22.2 LSSI-CE)
 ├── css/estil.css       Full d'estils únic, amb variables CSS
-├── js/main.js          Menú mòbil, galetes, any del peu i validació del formulari
+├── js/main.js          Capçalera, menú, passadora, galetes, any i formulari
 ├── assets/
 │   ├── icona-*.svg     Icones dels serveis
-│   └── og.svg          Targeta per a xarxes socials (Open Graph)
+│   └── og.jpg          Targeta per a xarxes socials (Open Graph)
+├── img/                Fotografies del taller i dels serveis
 ├── .nojekyll           Fitxer buit: evita que GitHub Pages processi el lloc amb Jekyll
 ├── deploy.sh           Script opcional de publicació (no s'executa sol)
 └── README.md           Aquest fitxer
 ```
 
-No hi ha cap imatge binària: tot el dibuix és SVG generat a mà. La il·lustració de
-la portada (el perfil del vehicle amb la cota de batalla) és un SVG en línia dins
-de `index.html`.
+Les fotografies són a `img/` (hero, serveis i equip). La resta de dibuix és SVG
+generat a mà o incrustat a l'HTML; no hi ha cap font ni cap llibreria remota.
 
 ---
 
@@ -186,8 +186,8 @@ i també es dona l'adreça per si el client de correu no s'obre.
 
 - `lang="ca"`, un sol `h1` per pàgina i jerarquia `h1` → `h2` → `h3`.
 - Enllaç «Salta al contingut», focus visible i navegació completa amb teclat.
-- Contrast AA: text principal `#1b1a17` sobre `#f6f2ea` (15,6:1) i enllaços
-  `#9a3b1b` sobre `#f6f2ea` (6,2:1).
+- Contrast AA: text principal `#191b1d` sobre `#ffffff` (17,3:1) i enllaços
+  `#a84f2b` sobre `#ffffff` (5,5:1).
 - `title` i `meta description` diferents a cada pàgina, Open Graph i favicon SVG
   incrustat com a `data:` URI (cap petició extra).
 - `prefers-reduced-motion` respectat.
