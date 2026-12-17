@@ -1,7 +1,4 @@
-/* ProDesign - versió senzilla feta a partir de les pràctiques del curs.
-   Un sol full d'estil per a totes les pàgines. */
 
-/* Colors de la marca: blanc, negre i accent terracota */
 :root {
   --accent: #c9673c;
   --accent-fosc: #a84f2b;
@@ -19,7 +16,6 @@ body {
   line-height: 1.5;
 }
 
-/* Contenidor centrat, com a la pràctica 2.7 */
 .contenidor {
   max-width: 1000px;
   margin: 0 auto;
@@ -27,7 +23,6 @@ body {
   padding-right: 20px;
 }
 
-/* Capçalera */
 header {
   background-color: var(--blanc);
   border-bottom: 3px solid var(--accent);
@@ -52,7 +47,6 @@ header {
   color: var(--accent);
 }
 
-/* El botó del menú només es veu al mòbil (vegeu la media query) */
 #boto-menu {
   display: none;
   background-color: var(--accent);
@@ -64,7 +58,6 @@ header {
   border-radius: 5px;
 }
 
-/* Navegació: llista en fila, com a la pràctica 2.13 */
 nav ul {
   display: flex;
   list-style: none;
@@ -85,7 +78,6 @@ nav a:hover {
   color: var(--blanc);
 }
 
-/* Textos principals */
 h1 {
   font-size: 40px;
   color: var(--negre);
@@ -125,7 +117,6 @@ a {
   color: var(--accent-fosc);
 }
 
-/* Targetes en fila (flex amb wrap, com a les pràctiques 2.13 i 3.4) */
 .targetes {
   display: flex;
   flex-wrap: wrap;
@@ -145,14 +136,12 @@ a {
   color: var(--negre);
 }
 
-/* Llista de serveis */
 .servei {
   border-top: 1px solid #dddddd;
   padding-top: 20px;
   margin-top: 20px;
 }
 
-/* Taula de capacitats (taules com a les pràctiques 1.3b i 2.1) */
 table {
   border-collapse: collapse;
   width: 100%;
@@ -170,7 +159,6 @@ th {
   color: var(--blanc);
 }
 
-/* Formulari de contacte: etiquetes i camps com a les pràctiques 3.4 i 3.6 */
 label {
   display: block;
   font-weight: bold;
@@ -203,7 +191,6 @@ button:hover {
   background-color: var(--accent-fosc);
 }
 
-/* Peu de pàgina negre i senzill */
 footer {
   background-color: var(--negre);
   color: var(--blanc);
@@ -235,7 +222,6 @@ footer li {
   cursor: pointer;
 }
 
-/* Barra de galetes fixa a baix. El JS la mostra si no hi ha tria desada. */
 .galetes {
   display: none;
   position: fixed;
@@ -271,7 +257,6 @@ footer li {
   border-radius: 5px;
 }
 
-/* Mòbil: mateix punt de tall que a les pràctiques 2.13 i 2.7 */
 @media screen and (max-width: 700px) {
   .filacap {
     flex-wrap: wrap;
@@ -281,7 +266,6 @@ footer li {
     display: block;
   }
 
-  /* Amagat per defecte; el JS el mostra amb style.display */
   #menu {
     display: none;
     width: 100%;
